@@ -1,0 +1,208 @@
+#start-screen, #pause-dialog, #pause {
+  --ink: #15112e;
+  --cream: #fff1cc;
+  --button-width: clamp(200px, 32vmin, 330px);
+  text-align: center;
+  font: 800 clamp(18px, 3vmin, 30px)/1.25 Nunito, system-ui, sans-serif;
+}
+
+#start-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  overflow: auto;
+  background: #332849;
+  color: var(--cream);
+}
+
+.title-scene {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+}
+
+/* The walker and dogs occupy the middle-right of one 2560 × 2304 scene.
+   Reveal more of the canopy and pavement as the viewport gets taller. */
+.title-scene img {
+  width: 100%;
+  height: clamp(100%, 137vw, 188%);
+  object-fit: cover;
+  object-position: 98% center;
+}
+
+@media (width > 2560px), (height > 1225px) {
+  .title-scene img { image-rendering: pixelated; }
+}
+
+/* Keep the full group in frame even on ultrawide displays. */
+@media (aspect-ratio > 7/3) {
+  .title-scene img {
+    max-width: 233vh;
+    margin-left: auto;
+    mask-image: linear-gradient(to right, transparent, black 20%);
+  }
+}
+
+.title-scene::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, #18122f99, #281b483d 40%, transparent 58%);
+}
+
+.title-content {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 51%;
+  min-height: 100%;
+  gap: 3vmin;
+}
+
+.title-content h1 {
+  width: min(86%, 80vh, 840px);
+  margin: 0;
+  color: var(--cream);
+  text-shadow: 0 3px var(--ink);
+}
+
+.title-content h1 img {
+  display: block;
+  width: 100%;
+}
+
+.title-actions {
+  display: grid;
+  place-items: center;
+  min-height: 6.5em;
+  text-shadow: 0 2px 4px var(--ink);
+}
+
+#loading {
+  width: min(37vw, 47vh, 430px);
+  text-shadow: 0 2px var(--ink), 0 0 5px var(--ink), 0 0 10px var(--ink);
+}
+
+.load-caption {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin: 0 0.5em 0.35em;
+  font-variant-numeric: tabular-nums;
+}
+
+#load-progress {
+  --fill: linear-gradient(#fff4a8 0 18%, #ffce53 18% 72%, #ed872f 72%);
+  display: block;
+  appearance: none;
+  box-sizing: border-box;
+  width: 100%;
+  height: 1em;
+  padding: 0.1em;
+  background: #3b3058;
+  border: 0.15em solid var(--ink);
+  border-radius: 1em;
+  box-shadow: 0 0.12em var(--ink), 0 0 0 2px var(--cream);
+  overflow: hidden;
+}
+
+#load-progress::-webkit-progress-bar { background: transparent; }
+#load-progress::-webkit-progress-value { background: var(--fill); border-radius: 1em; }
+#load-progress::-moz-progress-bar { background: var(--fill); border-radius: 1em; }
+
+:is(#start-screen, #pause-dialog) button {
+  display: block;
+  margin: 0 auto;
+  padding: 0.42em 0.6em 0.56em;
+  width: var(--button-width);
+  color: var(--ink);
+  background: var(--cream);
+  border: 0.15em solid var(--ink);
+  border-radius: 0.65em;
+  box-shadow: inset 0 -0.2em #deb785, inset 0 0.15em #fff9, 0 0.16em var(--ink);
+  font: inherit;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+#start-screen #play, #pause-dialog #resume {
+  font-size: 1.2em;
+  background: #ffce53;
+  box-shadow: inset 0 -0.2em #f28429, inset 0 0.15em #fff6, 0 0.16em var(--ink);
+}
+
+#play::before, #resume::before { content: '▶'; margin-right: 0.5em; font-size: 0.75em; }
+:is(#start-screen, #pause-dialog) button + button, #start-screen #load-error button { margin-top: 0.8em; }
+:is(#start-screen button, #pause-dialog button, #pause):hover { filter: brightness(1.08); }
+:is(#start-screen button, #pause-dialog button, #pause):focus-visible { outline: 3px solid white; outline-offset: 0.2em; }
+:is(#start-screen button, #pause-dialog button, #pause):active { transform: translateY(0.12em); }
+
+#pause {
+  position: fixed;
+  top: 8px;
+  right: 8px;
+  width: 40px;
+  height: 40px;
+  cursor: pointer;
+  background: var(--cream);
+  border: 2px solid var(--ink);
+  border-radius: 10px;
+  box-shadow: inset 0 -3px #deb785, 0 2px var(--ink);
+}
+
+#pause::before {
+  content: '';
+  display: block;
+  margin: 0 auto 2px;
+  width: 5px;
+  height: 16px;
+  border-inline: 5px solid var(--ink);
+}
+
+#pause-dialog { background: none; border: none; color: var(--cream); }
+#pause-dialog h2 { margin: 0 0 0.75em; font-size: 1.7em; text-shadow: 0 3px var(--ink); }
+#pause-dialog::backdrop { background: #15112ebf; }
+
+#controls-dialog {
+  box-sizing: border-box;
+  width: min(92vw, 450px);
+  padding: clamp(14px, 4vmin, 32px);
+  border-radius: 1em;
+  border: 4px solid var(--ink);
+  background: var(--cream);
+  color: var(--ink);
+}
+
+#controls-dialog::backdrop { background: #15112e99; }
+#controls-dialog h2 { margin: 0; font-size: 1.25em; }
+#controls-dialog p { font: 600 clamp(16px, 2.2vmin, 20px)/1.4 Nunito, system-ui, sans-serif; }
+
+@media (aspect-ratio > 6/5) {
+  #main-menu button { max-width: 37vw; }
+}
+
+@media (max-aspect-ratio: 6/5) {
+  #loading { width: min(74vw, 380px); }
+  .title-scene img { height: clamp(100%, 215vw, 142%); }
+  .title-scene::after {
+    background: linear-gradient(0deg, #18122fb3, transparent 27%, transparent 80%, #18122f40);
+  }
+  .title-content {
+    width: 100%;
+    box-sizing: border-box;
+    justify-content: space-between;
+    padding: 3vh 0 max(3vh, env(safe-area-inset-bottom));
+  }
+  .title-content h1 { width: min(88%, 46vh); }
+}
+
+/* A single row of buttons leaves the dogs' paws clear on shorter screens. */
+@media (max-aspect-ratio: 6/5) and ((min-aspect-ratio: 3/5) or (max-height: 720px)) {
+  .title-actions { min-height: 3.5em; }
+  #main-menu:not([hidden]) { display: flex; gap: 3vw; }
+  #start-screen #main-menu button { width: min(42vw, 260px); margin: 0; font-size: 1em; }
+}

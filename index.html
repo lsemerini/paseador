@@ -5,14 +5,65 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Paseador</title>
     <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="/src/startScreen.css" />
     <style>
       html, body { margin: 0; padding: 0; overflow: hidden; background: #2e2838; height: 100%; }
       #game { width: 100vw; height: 100vh; }
       #game canvas { display: block; cursor: none; image-rendering: pixelated; touch-action: none; }
     </style>
+    <script>
+      // A failed module download can't be handled by the game itself.
+      document.addEventListener('error', (event) => {
+        if (!(event.target instanceof HTMLScriptElement)) return;
+        const loading = document.getElementById('loading');
+        if (!loading || loading.hidden) return;
+        loading.hidden = true;
+        document.getElementById('load-error').hidden = false;
+      }, { capture: true, once: true });
+    </script>
   </head>
   <body>
+    <main id="start-screen">
+      <div class="title-scene">
+        <img src="/src/art/title/boulevard.webp" alt="" fetchpriority="high" />
+      </div>
+      <div class="title-content">
+        <h1>
+          <img src="/src/art/title/logo-hd.webp" alt="Paseador" fetchpriority="high" />
+        </h1>
+        <div class="title-actions">
+          <div id="loading">
+            <div class="load-caption">
+              <label for="load-progress">Cargando</label>
+              <span id="load-percent" aria-hidden="true">0%</span>
+            </div>
+            <progress id="load-progress" value="0" max="100"></progress>
+          </div>
+          <div id="load-error" role="alert" hidden>
+            No se pudo cargar el juego.
+            <button onclick="location.reload()">Reintentar</button>
+          </div>
+          <div id="main-menu" hidden>
+            <button id="play"></button>
+            <button id="controls" aria-haspopup="dialog"></button>
+          </div>
+        </div>
+      </div>
+      <dialog id="controls-dialog" aria-labelledby="controls-title">
+        <h2 id="controls-title"></h2>
+        <p id="keys-help"></p>
+        <p id="pointer-help"></p>
+        <p id="pause-help"></p>
+        <form method="dialog"><button id="back"></button></form>
+      </dialog>
+    </main>
     <div id="game"></div>
+    <button id="pause" aria-haspopup="dialog" aria-keyshortcuts="Escape" hidden></button>
+    <dialog id="pause-dialog" aria-labelledby="pause-title">
+      <h2 id="pause-title"></h2>
+      <button id="resume"></button>
+      <button id="return-menu"></button>
+    </dialog>
     <script type="module" src="/src/main.ts"></script>
   </body>
 </html>

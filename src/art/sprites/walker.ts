@@ -22,6 +22,26 @@ export const WALKER_LEGEND: Legend = {
   w: 'bone',
 };
 
+/**
+ * Hired walkers: same body, their own hoodie and cap so you can tell them apart.
+ * The hoodie colour `j` is also their circuit's line and, in the Robots era,
+ * their robot's paint (all different, so a line always points to one walker).
+ */
+export const EMPLOYEE_LOOKS: Legend[] = [
+  { j: 'grass', J: 'leaf', c: 'red' },
+  { j: 'celeste', J: 'blue', c: 'night' },
+  { j: 'lilac', J: 'lilacDk', c: 'brownDk' },
+  { j: 'yellow', J: 'sand', c: 'leaf', h: 'ink' },
+  { j: 'red', J: 'brickDk', c: 'bone', h: 'brown' },
+  { j: 'rose', J: 'brick', c: 'navy', p: 'slate' },
+  { j: 'pink', J: 'rose', c: 'red', h: 'ink' },
+  { j: 'navy', J: 'night', c: 'yellow', h: 'sand', S: 'brownDk', s: 'brown' },
+  { j: 'sand', J: 'brown', c: 'grassDk', p: 'navy' },
+  { j: 'orange', J: 'brick', c: 'celeste', h: 'brick' },
+  { j: 'grassDk', J: 'leaf', c: 'orange', h: 'brownDk', s: 'peach' },
+  { j: 'lilacDk', J: 'night', c: 'lilac', p: 'asphalt' },
+];
+
 const FRONT: Matrix = [
   '...cccc...',
   '..cccccc..',

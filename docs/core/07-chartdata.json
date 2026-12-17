@@ -1,0 +1,3506 @@
+{
+ "meta": {
+  "title": "Paseador core proposal: chart data",
+  "generatedAt": "2026-12-16T06:50:38.495Z",
+  "sources": {
+   "curveCurrent": "src/config/progression.ts CURVE as read on 2026-12-16 at 01:13 local (file saved 00:26; unchanged at 02:58)",
+   "bot": "pace/pace.json generated 2026-12-16T03:41:38.984Z, seed 1, Mars at minute 470.3",
+   "measured2002": "01-audit.md, income composition of the 20:02 run"
+  },
+  "units": {
+   "income": "$ per minute",
+   "shares": "percent of the money earned in the window",
+   "minutes": "minutes of play"
+  },
+  "note": "Proposed numbers are unsimulated starting values, to be fitted with bun run pace.",
+  "review": {
+   "by": "08-critique.md",
+   "at": "2026-12-16, about 03:30 local",
+   "generator": "scratchpad/critic/gen.mjs (built by critic/patch-gen.mjs from mmcheck/gen.mjs, which is the pre-review version: do not re-run that one)",
+   "changed": [
+    "curve.proposed[].landsIn",
+    "curve.budget[].lineSupplyOom and shortOom",
+    "curve.groundShortfall",
+    "places[].goal",
+    "places[].circuitProbe",
+    "places[0].share (null: Villa has no share)",
+    "places text: Bolivia, Ecuador, Marte",
+    "gates[robots].card",
+    "places[puertomadero, nordelta].consumers (part:robots:serieA)",
+    "devices: compu and oficina needs, sala and mision verbs",
+    "timeline rows 95-120 and 355-380",
+    "goals",
+    "inbox",
+    "circuits",
+    "milestones[].after, refit, accept",
+    "fold.craterBases[].goal"
+   ]
+  }
+ },
+ "curve": {
+  "runEnd": 480,
+  "current": [
+   {
+    "era": "paseador",
+    "startMin": 0,
+    "income": 60,
+    "oomPerHour": 4.8,
+    "endMin": 10,
+    "endIncome": 379,
+    "oomInEra": 0.8,
+    "stepIn": 1
+   },
+   {
+    "era": "cuadra",
+    "startMin": 10,
+    "income": 400,
+    "oomPerHour": 4.4,
+    "endMin": 25,
+    "endIncome": 5040,
+    "oomInEra": 1.1,
+    "stepIn": 1.06
+   },
+   {
+    "era": "empleados",
+    "startMin": 25,
+    "income": 5200,
+    "oomPerHour": 3.05,
+    "endMin": 45,
+    "endIncome": 54000,
+    "oomInEra": 1.02,
+    "stepIn": 1.03
+   },
+   {
+    "era": "palermo",
+    "startMin": 45,
+    "income": 55000,
+    "oomPerHour": 3.4,
+    "endMin": 75,
+    "endIncome": 2760000,
+    "oomInEra": 1.7,
+    "stepIn": 1.02
+   },
+   {
+    "era": "agencia",
+    "startMin": 75,
+    "income": 2760000,
+    "oomPerHour": 1.5,
+    "endMin": 120,
+    "endIncome": 36800000,
+    "oomInEra": 1.13,
+    "stepIn": 1
+   },
+   {
+    "era": "nordelta",
+    "startMin": 120,
+    "income": 37000000,
+    "oomPerHour": 1.2,
+    "endMin": 160,
+    "endIncome": 233000000,
+    "oomInEra": 0.8,
+    "stepIn": 1.01
+   },
+   {
+    "era": "robots",
+    "startMin": 160,
+    "income": 7000000000,
+    "oomPerHour": 3.5,
+    "endMin": 220,
+    "endIncome": 22100000000000,
+    "oomInEra": 3.5,
+    "stepIn": 30.04
+   },
+   {
+    "era": "globos",
+    "startMin": 220,
+    "income": 25000000000000,
+    "oomPerHour": 2.6,
+    "endMin": 255,
+    "endIncome": 821000000000000,
+    "oomInEra": 1.52,
+    "stepIn": 1.13
+   },
+   {
+    "era": "drones",
+    "startMin": 255,
+    "income": 1500000000000000,
+    "oomPerHour": 3,
+    "endMin": 300,
+    "endIncome": 267000000000000000,
+    "oomInEra": 2.25,
+    "stepIn": 1.83
+   },
+   {
+    "era": "franquicia",
+    "startMin": 300,
+    "income": 300000000000000000,
+    "oomPerHour": 1.3,
+    "endMin": 355,
+    "endIncome": 4660000000000000000,
+    "oomInEra": 1.19,
+    "stepIn": 1.12
+   },
+   {
+    "era": "clones",
+    "startMin": 355,
+    "income": 4700000000000000000,
+    "oomPerHour": 0.6,
+    "endMin": 410,
+    "endIncome": 16700000000000000000,
+    "oomInEra": 0.55,
+    "stepIn": 1.01
+   },
+   {
+    "era": "espacio",
+    "startMin": 410,
+    "income": 20000000000000000000,
+    "oomPerHour": 3.5,
+    "endMin": 450,
+    "endIncome": 4.31e+21,
+    "oomInEra": 2.33,
+    "stepIn": 1.2
+   },
+   {
+    "era": "espacio",
+    "startMin": 450,
+    "income": 4.4e+21,
+    "oomPerHour": 7,
+    "endMin": 480,
+    "endIncome": 1.39e+25,
+    "oomInEra": 3.5,
+    "step": "infra:marte",
+    "stepIn": 1.02
+   }
+  ],
+  "proposed": [
+   {
+    "era": "paseador",
+    "startMin": 0,
+    "income": 60,
+    "oomPerHour": 4.8,
+    "endMin": 10,
+    "endIncome": 379,
+    "oomInEra": 0.8,
+    "stepIn": 1
+   },
+   {
+    "era": "cuadra",
+    "startMin": 10,
+    "income": 400,
+    "oomPerHour": 4.4,
+    "endMin": 25,
+    "endIncome": 5040,
+    "oomInEra": 1.1,
+    "stepIn": 1.06
+   },
+   {
+    "era": "empleados",
+    "startMin": 25,
+    "income": 5200,
+    "oomPerHour": 3.05,
+    "endMin": 45,
+    "endIncome": 54000,
+    "oomInEra": 1.02,
+    "stepIn": 1.03
+   },
+   {
+    "era": "palermo",
+    "startMin": 45,
+    "income": 55000,
+    "oomPerHour": 3.4,
+    "endMin": 75,
+    "endIncome": 2760000,
+    "oomInEra": 1.7,
+    "stepIn": 1.02
+   },
+   {
+    "era": "agencia",
+    "startMin": 75,
+    "income": 2760000,
+    "oomPerHour": 1.8,
+    "endMin": 120,
+    "endIncome": 61800000,
+    "oomInEra": 1.35,
+    "stepIn": 1,
+    "landsIn": "M3"
+   },
+   {
+    "era": "nordelta",
+    "startMin": 120,
+    "income": 62000000,
+    "oomPerHour": 1.6,
+    "endMin": 160,
+    "endIncome": 723000000,
+    "oomInEra": 1.07,
+    "stepIn": 1,
+    "landsIn": "M3"
+   },
+   {
+    "era": "robots",
+    "startMin": 160,
+    "income": 7000000000,
+    "oomPerHour": 3.5,
+    "endMin": 220,
+    "endIncome": 22100000000000,
+    "oomInEra": 3.5,
+    "stepIn": 9.68
+   },
+   {
+    "era": "globos",
+    "startMin": 220,
+    "income": 25000000000000,
+    "oomPerHour": 2.6,
+    "endMin": 255,
+    "endIncome": 821000000000000,
+    "oomInEra": 1.52,
+    "stepIn": 1.13
+   },
+   {
+    "era": "drones",
+    "startMin": 255,
+    "income": 1500000000000000,
+    "oomPerHour": 3,
+    "endMin": 300,
+    "endIncome": 267000000000000000,
+    "oomInEra": 2.25,
+    "stepIn": 1.83
+   },
+   {
+    "era": "franquicia",
+    "startMin": 300,
+    "income": 300000000000000000,
+    "oomPerHour": 1.8,
+    "endMin": 355,
+    "endIncome": 13400000000000000000,
+    "oomInEra": 1.65,
+    "stepIn": 1.12,
+    "landsIn": "M6"
+   },
+   {
+    "era": "clones",
+    "startMin": 355,
+    "income": 14000000000000000000,
+    "oomPerHour": 1.7,
+    "endMin": 410,
+    "endIncome": 506000000000000000000,
+    "oomInEra": 1.56,
+    "stepIn": 1.04,
+    "landsIn": "M6"
+   },
+   {
+    "era": "espacio",
+    "startMin": 410,
+    "income": 600000000000000000000,
+    "oomPerHour": 2.7,
+    "endMin": 450,
+    "endIncome": 3.79e+22,
+    "oomInEra": 1.8,
+    "stepIn": 1.19,
+    "landsIn": "M6"
+   },
+   {
+    "era": "espacio",
+    "startMin": 450,
+    "income": 4.4e+22,
+    "oomPerHour": 5,
+    "endMin": 480,
+    "endIncome": 1.39e+25,
+    "oomInEra": 2.5,
+    "step": "infra:marte",
+    "stepIn": 1.16,
+    "landsIn": "M6"
+   }
+  ],
+  "report04": [
+   {
+    "era": "paseador",
+    "startMin": 0,
+    "income": 60,
+    "oomPerHour": 4.8,
+    "endMin": 10,
+    "endIncome": 379,
+    "oomInEra": 0.8,
+    "stepIn": 1
+   },
+   {
+    "era": "cuadra",
+    "startMin": 10,
+    "income": 400,
+    "oomPerHour": 4.4,
+    "endMin": 25,
+    "endIncome": 5040,
+    "oomInEra": 1.1,
+    "stepIn": 1.06
+   },
+   {
+    "era": "empleados",
+    "startMin": 25,
+    "income": 5200,
+    "oomPerHour": 3.05,
+    "endMin": 45,
+    "endIncome": 54000,
+    "oomInEra": 1.02,
+    "stepIn": 1.03
+   },
+   {
+    "era": "palermo",
+    "startMin": 45,
+    "income": 55000,
+    "oomPerHour": 3.4,
+    "endMin": 75,
+    "endIncome": 2760000,
+    "oomInEra": 1.7,
+    "stepIn": 1.02
+   },
+   {
+    "era": "agencia",
+    "startMin": 75,
+    "income": 2760000,
+    "oomPerHour": 1.8,
+    "endMin": 120,
+    "endIncome": 61800000,
+    "oomInEra": 1.35,
+    "stepIn": 1
+   },
+   {
+    "era": "nordelta",
+    "startMin": 120,
+    "income": 62000000,
+    "oomPerHour": 1.6,
+    "endMin": 160,
+    "endIncome": 723000000,
+    "oomInEra": 1.07,
+    "stepIn": 1
+   },
+   {
+    "era": "robots",
+    "startMin": 160,
+    "income": 7000000000,
+    "oomPerHour": 3.5,
+    "endMin": 220,
+    "endIncome": 22100000000000,
+    "oomInEra": 3.5,
+    "stepIn": 9.68
+   },
+   {
+    "era": "globos",
+    "startMin": 220,
+    "income": 25000000000000,
+    "oomPerHour": 2.6,
+    "endMin": 255,
+    "endIncome": 821000000000000,
+    "oomInEra": 1.52,
+    "stepIn": 1.13
+   },
+   {
+    "era": "drones",
+    "startMin": 255,
+    "income": 1500000000000000,
+    "oomPerHour": 3,
+    "endMin": 300,
+    "endIncome": 267000000000000000,
+    "oomInEra": 2.25,
+    "stepIn": 1.83
+   },
+   {
+    "era": "franquicia",
+    "startMin": 300,
+    "income": 300000000000000000,
+    "oomPerHour": 2,
+    "endMin": 355,
+    "endIncome": 20400000000000000000,
+    "oomInEra": 1.83,
+    "stepIn": 1.12
+   },
+   {
+    "era": "clones",
+    "startMin": 355,
+    "income": 25000000000000000000,
+    "oomPerHour": 1.8,
+    "endMin": 410,
+    "endIncome": 1.12e+21,
+    "oomInEra": 1.65,
+    "stepIn": 1.23
+   },
+   {
+    "era": "espacio",
+    "startMin": 410,
+    "income": 1.5e+21,
+    "oomPerHour": 2.4,
+    "endMin": 480,
+    "endIncome": 9.46e+23,
+    "oomInEra": 2.8,
+    "stepIn": 1.34
+   }
+  ],
+  "samples": [
+   {
+    "minute": 0,
+    "current": 60,
+    "proposed": 60,
+    "bot": null,
+    "botAirShare": null
+   },
+   {
+    "minute": 10,
+    "current": 400,
+    "proposed": 400,
+    "bot": 392,
+    "botAirShare": 0
+   },
+   {
+    "minute": 20,
+    "current": 2160,
+    "proposed": 2160,
+    "bot": 1800,
+    "botAirShare": 0
+   },
+   {
+    "minute": 30,
+    "current": 9340,
+    "proposed": 9340,
+    "bot": 6460,
+    "botAirShare": 0
+   },
+   {
+    "minute": 40,
+    "current": 30100,
+    "proposed": 30100,
+    "bot": 25500,
+    "botAirShare": 0
+   },
+   {
+    "minute": 50,
+    "current": 106000,
+    "proposed": 106000,
+    "bot": 132000,
+    "botAirShare": 0
+   },
+   {
+    "minute": 60,
+    "current": 389000,
+    "proposed": 389000,
+    "bot": 626000,
+    "botAirShare": 0
+   },
+   {
+    "minute": 70,
+    "current": 1440000,
+    "proposed": 1440000,
+    "bot": 3070000,
+    "botAirShare": 0
+   },
+   {
+    "minute": 80,
+    "current": 3680000,
+    "proposed": 3900000,
+    "bot": 3410000,
+    "botAirShare": 0
+   },
+   {
+    "minute": 90,
+    "current": 6540000,
+    "proposed": 7780000,
+    "bot": 4530000,
+    "botAirShare": 0
+   },
+   {
+    "minute": 100,
+    "current": 11600000,
+    "proposed": 15500000,
+    "bot": 8570000,
+    "botAirShare": 0
+   },
+   {
+    "minute": 110,
+    "current": 20700000,
+    "proposed": 31000000,
+    "bot": 18600000,
+    "botAirShare": 0
+   },
+   {
+    "minute": 120,
+    "current": 37000000,
+    "proposed": 62000000,
+    "bot": 29800000,
+    "botAirShare": 0
+   },
+   {
+    "minute": 130,
+    "current": 58600000,
+    "proposed": 115000000,
+    "bot": 36600000,
+    "botAirShare": 0
+   },
+   {
+    "minute": 140,
+    "current": 92900000,
+    "proposed": 212000000,
+    "bot": 92600000,
+    "botAirShare": 0
+   },
+   {
+    "minute": 150,
+    "current": 147000000,
+    "proposed": 391000000,
+    "bot": 151000000,
+    "botAirShare": 0
+   },
+   {
+    "minute": 160,
+    "current": 7000000000,
+    "proposed": 7000000000,
+    "bot": 5560000000,
+    "botAirShare": 0
+   },
+   {
+    "minute": 170,
+    "current": 26800000000,
+    "proposed": 26800000000,
+    "bot": 43200000000,
+    "botAirShare": 0
+   },
+   {
+    "minute": 180,
+    "current": 103000000000,
+    "proposed": 103000000000,
+    "bot": 210000000000,
+    "botAirShare": 0
+   },
+   {
+    "minute": 190,
+    "current": 394000000000,
+    "proposed": 394000000000,
+    "bot": 1490000000000,
+    "botAirShare": 0
+   },
+   {
+    "minute": 200,
+    "current": 1510000000000,
+    "proposed": 1510000000000,
+    "bot": 13200000000000,
+    "botAirShare": 0
+   },
+   {
+    "minute": 210,
+    "current": 5780000000000,
+    "proposed": 5780000000000,
+    "bot": 23600000000000,
+    "botAirShare": 0.01
+   },
+   {
+    "minute": 220,
+    "current": 25000000000000,
+    "proposed": 25000000000000,
+    "bot": 72000000000000,
+    "botAirShare": 0.02
+   },
+   {
+    "minute": 230,
+    "current": 67800000000000,
+    "proposed": 67800000000000,
+    "bot": 105000000000000,
+    "botAirShare": 0.11
+   },
+   {
+    "minute": 240,
+    "current": 184000000000000,
+    "proposed": 184000000000000,
+    "bot": 294000000000000,
+    "botAirShare": 0.31
+   },
+   {
+    "minute": 250,
+    "current": 499000000000000,
+    "proposed": 499000000000000,
+    "bot": 1450000000000000,
+    "botAirShare": 0.44
+   },
+   {
+    "minute": 260,
+    "current": 2670000000000000,
+    "proposed": 2670000000000000,
+    "bot": 3790000000000000,
+    "botAirShare": 0.52
+   },
+   {
+    "minute": 270,
+    "current": 8440000000000000,
+    "proposed": 8440000000000000,
+    "bot": 11100000000000000,
+    "botAirShare": 0.51
+   },
+   {
+    "minute": 280,
+    "current": 26700000000000000,
+    "proposed": 26700000000000000,
+    "bot": 19900000000000000,
+    "botAirShare": 0.56
+   },
+   {
+    "minute": 290,
+    "current": 84400000000000000,
+    "proposed": 84400000000000000,
+    "bot": 56300000000000000,
+    "botAirShare": 0.79
+   },
+   {
+    "minute": 300,
+    "current": 300000000000000000,
+    "proposed": 300000000000000000,
+    "bot": 215000000000000000,
+    "botAirShare": 1.05
+   },
+   {
+    "minute": 310,
+    "current": 494000000000000000,
+    "proposed": 599000000000000000,
+    "bot": 1130000000000000000,
+    "botAirShare": 0.53
+   },
+   {
+    "minute": 320,
+    "current": 814000000000000000,
+    "proposed": 1190000000000000000,
+    "bot": 1500000000000000000,
+    "botAirShare": 0.51
+   },
+   {
+    "minute": 330,
+    "current": 1340000000000000000,
+    "proposed": 2380000000000000000,
+    "bot": 1950000000000000000,
+    "botAirShare": 0.48
+   },
+   {
+    "minute": 340,
+    "current": 2210000000000000000,
+    "proposed": 4750000000000000000,
+    "bot": 2130000000000000000,
+    "botAirShare": 0.52
+   },
+   {
+    "minute": 350,
+    "current": 3630000000000000000,
+    "proposed": 9490000000000000000,
+    "bot": 2390000000000000000,
+    "botAirShare": 0.54
+   },
+   {
+    "minute": 360,
+    "current": 5270000000000000000,
+    "proposed": 19400000000000000000,
+    "bot": 3100000000000000000,
+    "botAirShare": 0.47
+   },
+   {
+    "minute": 370,
+    "current": 6640000000000000000,
+    "proposed": 37300000000000000000,
+    "bot": 3400000000000000000,
+    "botAirShare": 0.49
+   },
+   {
+    "minute": 380,
+    "current": 8360000000000000000,
+    "proposed": 71500000000000000000,
+    "bot": 8840000000000000000,
+    "botAirShare": 0.24
+   },
+   {
+    "minute": 390,
+    "current": 10500000000000000000,
+    "proposed": 137000000000000000000,
+    "bot": 9030000000000000000,
+    "botAirShare": 0.28
+   },
+   {
+    "minute": 400,
+    "current": 13200000000000000000,
+    "proposed": 264000000000000000000,
+    "bot": 5970000000000000000,
+    "botAirShare": 0.48
+   },
+   {
+    "minute": 410,
+    "current": 20000000000000000000,
+    "proposed": 600000000000000000000,
+    "bot": 17300000000000000000,
+    "botAirShare": 0.19
+   },
+   {
+    "minute": 420,
+    "current": 76600000000000000000,
+    "proposed": 1.69e+21,
+    "bot": 41400000000000000000,
+    "botAirShare": 0.09
+   },
+   {
+    "minute": 430,
+    "current": 294000000000000000000,
+    "proposed": 4.77e+21,
+    "bot": 312000000000000000000,
+    "botAirShare": 0.01
+   },
+   {
+    "minute": 440,
+    "current": 1.12e+21,
+    "proposed": 1.34e+22,
+    "bot": 1.34e+21,
+    "botAirShare": 0
+   },
+   {
+    "minute": 450,
+    "current": 4.4e+21,
+    "proposed": 4.4e+22,
+    "bot": 3.76e+21,
+    "botAirShare": 0
+   },
+   {
+    "minute": 460,
+    "current": 6.46e+22,
+    "proposed": 3e+23,
+    "bot": 8.62e+23,
+    "botAirShare": 0
+   },
+   {
+    "minute": 470,
+    "current": 9.48e+23,
+    "proposed": 2.04e+24,
+    "bot": 6.93e+24,
+    "botAirShare": 0
+   },
+   {
+    "minute": 480,
+    "current": 1.39e+25,
+    "proposed": 1.39e+25,
+    "bot": null,
+    "botAirShare": null
+   }
+  ],
+  "budget": [
+   {
+    "era": "empleados",
+    "from": 25,
+    "to": 45,
+    "curveOom": 1.03,
+    "places": [
+     "Caballito"
+    ],
+    "ladderOom": 0.22,
+    "capabilityOom": 0.08,
+    "skyAndEngineOom": 0,
+    "restOom": 0.73,
+    "suppliedBy": "First hires, Capacitación, Mochila, services."
+   },
+   {
+    "era": "palermo",
+    "from": 45,
+    "to": 75,
+    "curveOom": 1.71,
+    "places": [
+     "Palermo",
+     "La Boca"
+    ],
+    "ladderOom": 0.48,
+    "capabilityOom": 0.21,
+    "skyAndEngineOom": 0,
+    "restOom": 1.01,
+    "suppliedBy": "VIP, Capacitación and Mochila levels, hires."
+   },
+   {
+    "era": "agencia",
+    "from": 75,
+    "to": 120,
+    "curveOom": 1.35,
+    "places": [
+     "Recoleta",
+     "Belgrano",
+     "Microcentro"
+    ],
+    "ladderOom": 0.67,
+    "capabilityOom": 0.29,
+    "skyAndEngineOom": 0.05,
+    "restOom": 0.34,
+    "suppliedBy": "Tarifa (×1.05 a level), Coordinador, Peluquería, Bicicleta, Guardería."
+   },
+   {
+    "era": "nordelta",
+    "from": 120,
+    "to": 160,
+    "curveOom": 1.07,
+    "places": [
+     "Puerto Madero",
+     "Tigre",
+     "Nordelta"
+    ],
+    "ladderOom": 0.67,
+    "capabilityOom": 0.17,
+    "skyAndEngineOom": 0.02,
+    "restOom": 0.22,
+    "suppliedBy": "Tarifa levels. Enough."
+   },
+   {
+    "era": "robots",
+    "from": 160,
+    "to": 220,
+    "curveOom": 4.49,
+    "places": [
+     "Argentina",
+     "Uruguay",
+     "Chile"
+    ],
+    "ladderOom": 0.74,
+    "capabilityOom": 0.29,
+    "skyAndEngineOom": 0,
+    "restOom": 3.46,
+    "suppliedBy": "The robots' own ×10 at the gate (0.99), Galpón (×2 a model, 5 levels), Fábrica, Tarifa to 50, first Sucursales. Enough."
+   },
+   {
+    "era": "globos",
+    "from": 220,
+    "to": 255,
+    "curveOom": 1.57,
+    "places": [
+     "Paraguay",
+     "Bolivia"
+    ],
+    "ladderOom": 0.44,
+    "capabilityOom": 0.26,
+    "skyAndEngineOom": 0.14,
+    "restOom": 0.73,
+    "suppliedBy": "Galpón level 6 (0.3), Sucursales (0.1). About 0.3 short on the ground: today air units fill it.",
+    "lineSupplyOom": 0.4,
+    "shortOom": 0.33
+   },
+   {
+    "era": "drones",
+    "from": 255,
+    "to": 300,
+    "curveOom": 2.51,
+    "places": [
+     "Brasil"
+    ],
+    "ladderOom": 0.3,
+    "capabilityOom": 0.15,
+    "skyAndEngineOom": 0.04,
+    "restOom": 2.02,
+    "suppliedBy": "Galpón 7–8 (0.6), Sucursales in six countries (0.2). About 1.2 short on the ground: today air units fill it (85% of income in 270–300).",
+    "lineSupplyOom": 0.8,
+    "shortOom": 1.22
+   },
+   {
+    "era": "franquicia",
+    "from": 300,
+    "to": 355,
+    "curveOom": 1.7,
+    "places": [
+     "Perú",
+     "Ecuador",
+     "Colombia"
+    ],
+    "ladderOom": 0.67,
+    "capabilityOom": 0.43,
+    "skyAndEngineOom": 0,
+    "restOom": 0.61,
+    "suppliedBy": "Sucursales in the new countries (0.15), Galpón 9–10 (0.6; two new models, section 10). Enough with them; 0.45 short without.",
+    "lineSupplyOom": 0.75,
+    "shortOom": -0.14
+   },
+   {
+    "era": "clones",
+    "from": 355,
+    "to": 410,
+    "curveOom": 1.58,
+    "places": [
+     "Venezuela",
+     "Las Guayanas"
+    ],
+    "ladderOom": 0.44,
+    "capabilityOom": 0.14,
+    "skyAndEngineOom": -0.01,
+    "restOom": 1.01,
+    "suppliedBy": "Clonación (2 levels, 0.6), five lines (×2 on a breed group each, about 0.3), un clon por casa (×2 local, about 0.25). Enough."
+   },
+   {
+    "era": "espacio",
+    "from": 410,
+    "to": 450,
+    "curveOom": 1.87,
+    "places": [
+     "La Luna"
+    ],
+    "ladderOom": 0.26,
+    "capabilityOom": 0.3,
+    "skyAndEngineOom": -0.09,
+    "restOom": 1.4,
+    "suppliedBy": "Cohete (2 levels, 0.6), Combustible (0.35), Escotilla (0.3), three crater bases (0.3). Enough."
+   },
+   {
+    "era": "espacio (Mars)",
+    "from": 450,
+    "to": 480,
+    "curveOom": 2.56,
+    "places": [
+     "Marte"
+    ],
+    "ladderOom": 0.26,
+    "capabilityOom": 0,
+    "skyAndEngineOom": -0.01,
+    "restOom": 2.32,
+    "suppliedBy": "Cohete and Clonación levels (the bot bought four of each in 20 min here today), Combustible, Shackleton. Enough; price them up if it runs away again."
+   }
+  ],
+  "groundShortfall": {
+   "window": "220-355",
+   "byEra": {
+    "globos": 0.33,
+    "drones": 1.22,
+    "franquicia": -0.14
+   },
+   "totalOom": 1.41,
+   "ladderIfSixCountriesAt": {
+    "share": 0.66,
+    "addsOom": 1.4
+   },
+   "note": "With sky held to its planned share (form A), the ground lines the checkout has leave this much unsupplied between Globos and Clones. Moving growth between the three rows does not change the total. Default: the six countries of 220-355 may mature at up to 0.70 of ground income (section 8.2)."
+  }
+ },
+ "incomeShare": {
+  "windowMinutes": 30,
+  "series": [
+   "hands",
+   "newest",
+   "prev3",
+   "older",
+   "sky",
+   "engine"
+  ],
+  "definitions": {
+   "hands": "walks you deliver yourself (pioneer pay included)",
+   "newest": "robots in the most recently opened place",
+   "prev3": "robots in the three places before it",
+   "older": "robots everywhere else",
+   "olderAll": "prev3 + older, for a five-series chart",
+   "sky": "balloons and drones",
+   "engine": "flows paid in seconds of company income: fiestas, pedidos, oportunidades, regalías, El Doble"
+  },
+  "target": [
+   {
+    "minute": 0,
+    "from": 0,
+    "to": 30,
+    "hands": 94,
+    "newest": 6,
+    "prev3": 0,
+    "older": 0,
+    "olderAll": 0,
+    "sky": 0,
+    "engine": 0,
+    "airTodayMeasured": 0
+   },
+   {
+    "minute": 30,
+    "from": 30,
+    "to": 60,
+    "hands": 34,
+    "newest": 24,
+    "prev3": 42,
+    "older": 0,
+    "olderAll": 42,
+    "sky": 0,
+    "engine": 0,
+    "airTodayMeasured": 0
+   },
+   {
+    "minute": 60,
+    "from": 60,
+    "to": 90,
+    "hands": 22,
+    "newest": 26,
+    "prev3": 43,
+    "older": 7,
+    "olderAll": 50,
+    "sky": 0,
+    "engine": 2,
+    "airTodayMeasured": 0
+   },
+   {
+    "minute": 90,
+    "from": 90,
+    "to": 120,
+    "hands": 17,
+    "newest": 24,
+    "prev3": 40,
+    "older": 10,
+    "olderAll": 50,
+    "sky": 0,
+    "engine": 9,
+    "airTodayMeasured": 0
+   },
+   {
+    "minute": 120,
+    "from": 120,
+    "to": 150,
+    "hands": 14,
+    "newest": 26,
+    "prev3": 36,
+    "older": 10,
+    "olderAll": 46,
+    "sky": 0,
+    "engine": 14,
+    "airTodayMeasured": 0
+   },
+   {
+    "minute": 150,
+    "from": 150,
+    "to": 180,
+    "hands": 11,
+    "newest": 28,
+    "prev3": 37,
+    "older": 9,
+    "olderAll": 46,
+    "sky": 0,
+    "engine": 15,
+    "airTodayMeasured": 0
+   },
+   {
+    "minute": 180,
+    "from": 180,
+    "to": 210,
+    "hands": 10,
+    "newest": 27,
+    "prev3": 38,
+    "older": 10,
+    "olderAll": 48,
+    "sky": 0,
+    "engine": 15,
+    "airTodayMeasured": 0
+   },
+   {
+    "minute": 210,
+    "from": 210,
+    "to": 240,
+    "hands": 9,
+    "newest": 24,
+    "prev3": 35,
+    "older": 6,
+    "olderAll": 41,
+    "sky": 11,
+    "engine": 15,
+    "airTodayMeasured": 14
+   },
+   {
+    "minute": 240,
+    "from": 240,
+    "to": 270,
+    "hands": 8,
+    "newest": 24,
+    "prev3": 25,
+    "older": 5,
+    "olderAll": 30,
+    "sky": 22,
+    "engine": 16,
+    "airTodayMeasured": 50
+   },
+   {
+    "minute": 270,
+    "from": 270,
+    "to": 300,
+    "hands": 6,
+    "newest": 29,
+    "prev3": 17,
+    "older": 4,
+    "olderAll": 21,
+    "sky": 28,
+    "engine": 16,
+    "airTodayMeasured": 85
+   },
+   {
+    "minute": 300,
+    "from": 300,
+    "to": 330,
+    "hands": 8,
+    "newest": 21,
+    "prev3": 25,
+    "older": 4,
+    "olderAll": 29,
+    "sky": 25,
+    "engine": 17,
+    "airTodayMeasured": 52
+   },
+   {
+    "minute": 330,
+    "from": 330,
+    "to": 360,
+    "hands": 7,
+    "newest": 20,
+    "prev3": 26,
+    "older": 4,
+    "olderAll": 30,
+    "sky": 23,
+    "engine": 20,
+    "airTodayMeasured": 51
+   },
+   {
+    "minute": 360,
+    "from": 360,
+    "to": 390,
+    "hands": 7,
+    "newest": 21,
+    "prev3": 25,
+    "older": 4,
+    "olderAll": 29,
+    "sky": 22,
+    "engine": 21,
+    "airTodayMeasured": 29
+   },
+   {
+    "minute": 390,
+    "from": 390,
+    "to": 420,
+    "hands": 6,
+    "newest": 24,
+    "prev3": 26,
+    "older": 4,
+    "olderAll": 30,
+    "sky": 19,
+    "engine": 21,
+    "airTodayMeasured": 17
+   },
+   {
+    "minute": 420,
+    "from": 420,
+    "to": 450,
+    "hands": 6,
+    "newest": 32,
+    "prev3": 29,
+    "older": 3,
+    "olderAll": 32,
+    "sky": 9,
+    "engine": 21,
+    "airTodayMeasured": 0
+   },
+   {
+    "minute": 450,
+    "from": 450,
+    "to": 480,
+    "hands": 5,
+    "newest": 38,
+    "prev3": 29,
+    "older": 3,
+    "olderAll": 32,
+    "sky": 4,
+    "engine": 21,
+    "airTodayMeasured": 0
+   }
+  ],
+  "byMinute": {
+   "0": {
+    "hands": 94,
+    "newest": 6,
+    "prev3": 0,
+    "older": 0,
+    "sky": 0,
+    "engine": 0
+   },
+   "30": {
+    "hands": 34,
+    "newest": 24,
+    "prev3": 42,
+    "older": 0,
+    "sky": 0,
+    "engine": 0
+   },
+   "60": {
+    "hands": 22,
+    "newest": 26,
+    "prev3": 43,
+    "older": 7,
+    "sky": 0,
+    "engine": 2
+   },
+   "90": {
+    "hands": 17,
+    "newest": 24,
+    "prev3": 40,
+    "older": 10,
+    "sky": 0,
+    "engine": 9
+   },
+   "120": {
+    "hands": 14,
+    "newest": 26,
+    "prev3": 36,
+    "older": 10,
+    "sky": 0,
+    "engine": 14
+   },
+   "150": {
+    "hands": 11,
+    "newest": 28,
+    "prev3": 37,
+    "older": 9,
+    "sky": 0,
+    "engine": 15
+   },
+   "180": {
+    "hands": 10,
+    "newest": 27,
+    "prev3": 38,
+    "older": 10,
+    "sky": 0,
+    "engine": 15
+   },
+   "210": {
+    "hands": 9,
+    "newest": 24,
+    "prev3": 35,
+    "older": 6,
+    "sky": 11,
+    "engine": 15
+   },
+   "240": {
+    "hands": 8,
+    "newest": 24,
+    "prev3": 25,
+    "older": 5,
+    "sky": 22,
+    "engine": 16
+   },
+   "270": {
+    "hands": 6,
+    "newest": 29,
+    "prev3": 17,
+    "older": 4,
+    "sky": 28,
+    "engine": 16
+   },
+   "300": {
+    "hands": 8,
+    "newest": 21,
+    "prev3": 25,
+    "older": 4,
+    "sky": 25,
+    "engine": 17
+   },
+   "330": {
+    "hands": 7,
+    "newest": 20,
+    "prev3": 26,
+    "older": 4,
+    "sky": 23,
+    "engine": 20
+   },
+   "360": {
+    "hands": 7,
+    "newest": 21,
+    "prev3": 25,
+    "older": 4,
+    "sky": 22,
+    "engine": 21
+   },
+   "390": {
+    "hands": 6,
+    "newest": 24,
+    "prev3": 26,
+    "older": 4,
+    "sky": 19,
+    "engine": 21
+   },
+   "420": {
+    "hands": 6,
+    "newest": 32,
+    "prev3": 29,
+    "older": 3,
+    "sky": 9,
+    "engine": 21
+   },
+   "450": {
+    "hands": 5,
+    "newest": 38,
+    "prev3": 29,
+    "older": 3,
+    "sky": 4,
+    "engine": 21
+   }
+  },
+  "measured2002": [
+   {
+    "from": 0,
+    "to": 10,
+    "handNormal": 95,
+    "keptFloor": 0,
+    "pioneer": 0,
+    "hands": 95,
+    "staffRobots": 0,
+    "air": 0
+   },
+   {
+    "from": 10,
+    "to": 25,
+    "handNormal": 95,
+    "keptFloor": 0,
+    "pioneer": 0,
+    "hands": 95,
+    "staffRobots": 0,
+    "air": 0
+   },
+   {
+    "from": 25,
+    "to": 45,
+    "handNormal": 14,
+    "keptFloor": 0,
+    "pioneer": 44,
+    "hands": 58,
+    "staffRobots": 39,
+    "air": 0
+   },
+   {
+    "from": 45,
+    "to": 75,
+    "handNormal": 0,
+    "keptFloor": 8,
+    "pioneer": 48,
+    "hands": 56,
+    "staffRobots": 44,
+    "air": 0
+   },
+   {
+    "from": 75,
+    "to": 120,
+    "handNormal": 0,
+    "keptFloor": 8,
+    "pioneer": 42,
+    "hands": 50,
+    "staffRobots": 50,
+    "air": 0
+   },
+   {
+    "from": 120,
+    "to": 160,
+    "handNormal": 0,
+    "keptFloor": 5,
+    "pioneer": 5,
+    "hands": 10,
+    "staffRobots": 89,
+    "air": 0
+   },
+   {
+    "from": 160,
+    "to": 200,
+    "handNormal": 0,
+    "keptFloor": 10,
+    "pioneer": 32,
+    "hands": 42,
+    "staffRobots": 58,
+    "air": 0
+   },
+   {
+    "from": 200,
+    "to": 240,
+    "handNormal": 0,
+    "keptFloor": 16,
+    "pioneer": 34,
+    "hands": 50,
+    "staffRobots": 39,
+    "air": 12
+   },
+   {
+    "from": 240,
+    "to": 270,
+    "handNormal": 0,
+    "keptFloor": 4,
+    "pioneer": 43,
+    "hands": 47,
+    "staffRobots": 5,
+    "air": 47
+   },
+   {
+    "from": 270,
+    "to": 300,
+    "handNormal": 0,
+    "keptFloor": 13,
+    "pioneer": 0,
+    "hands": 13,
+    "staffRobots": 5,
+    "air": 81
+   },
+   {
+    "from": 300,
+    "to": 330,
+    "handNormal": 0,
+    "keptFloor": 38,
+    "pioneer": 13,
+    "hands": 51,
+    "staffRobots": 1,
+    "air": 48
+   },
+   {
+    "from": 330,
+    "to": 360,
+    "handNormal": 0,
+    "keptFloor": 33,
+    "pioneer": 11,
+    "hands": 44,
+    "staffRobots": 1,
+    "air": 55
+   },
+   {
+    "from": 360,
+    "to": 390,
+    "handNormal": 0,
+    "keptFloor": 23,
+    "pioneer": 22,
+    "hands": 45,
+    "staffRobots": 6,
+    "air": 49
+   },
+   {
+    "from": 390,
+    "to": 420,
+    "handNormal": 0,
+    "keptFloor": 18,
+    "pioneer": 35,
+    "hands": 53,
+    "staffRobots": 15,
+    "air": 33
+   },
+   {
+    "from": 420,
+    "to": 450,
+    "handNormal": 0,
+    "keptFloor": 0,
+    "pioneer": 26,
+    "hands": 26,
+    "staffRobots": 52,
+    "air": 22
+   },
+   {
+    "from": 450,
+    "to": 465,
+    "handNormal": 0,
+    "keptFloor": 5,
+    "pioneer": 9,
+    "hands": 14,
+    "staffRobots": 81,
+    "air": 5
+   },
+   {
+    "from": 465,
+    "to": 479,
+    "handNormal": 0,
+    "keptFloor": 1,
+    "pioneer": 0,
+    "hands": 1,
+    "staffRobots": 99,
+    "air": 0
+   }
+  ]
+ },
+ "timeline": [
+  {
+   "from": 0,
+   "to": 10,
+   "era": "Paseador",
+   "verb": "PASEAR",
+   "where": "Villa del Parque",
+   "does": "Walk one dog, then five. Shoes, leashes, treats, whistle.",
+   "new": "The core loop. Breeds. Tips.",
+   "automated": "Nothing."
+  },
+  {
+   "from": 10,
+   "to": 25,
+   "era": "La cuadra",
+   "verb": "RECOMENDAR",
+   "where": "Villa del Parque",
+   "does": "Fill the block by word of mouth. PH and edificio doors (Reputación). Paseo largo.",
+   "new": "Tiers. The plaza bonus.",
+   "automated": "Nothing."
+  },
+  {
+   "from": 25,
+   "to": 45,
+   "era": "Empleados",
+   "verb": "DELEGAR",
+   "where": "Villa, then Caballito (35–40)",
+   "does": "Hire three walkers and record their loops by hand, the only time it is required. In Caballito ride the tram with dogs until LA LÍNEA, then inaugurate.",
+   "new": "Recording. The pioneer goal. The first capability. El celu (41).",
+   "automated": "From 41: every hire in an inaugurated place, on a standard circuit."
+  },
+  {
+   "from": 45,
+   "to": 75,
+   "era": "Palermo",
+   "verb": "EXPANDIR",
+   "where": "Palermo (45–55), La Boca (62–70)",
+   "does": "Canil runs for CANILES. Clean Caminito passes for LA POSTAL. Between packs, staff Villa and Caballito from the celu.",
+   "new": "La Guía (58). The bar. The first COMPLETO stamp.",
+   "automated": "Staffing of every inaugurated place."
+  },
+  {
+   "from": 75,
+   "to": 95,
+   "era": "Agencia",
+   "verb": "ADMINISTRAR",
+   "where": "Recoleta (80–88)",
+   "does": "The Evita circuit for CLIENTELA PREMIUM. Buy the canil circuit of each place from the planilla. Take the first pedidos.",
+   "new": "La compu (78): planilla, bulk hiring, Pedidos. Coordinador (85): hiring policy. Boutique.",
+   "automated": "Hiring by policy (\"hasta completo\")."
+  },
+  {
+   "from": 95,
+   "to": 120,
+   "era": "Agencia",
+   "verb": "ADMINISTRAR",
+   "where": "Belgrano (95–103), Microcentro (110–116)",
+   "does": "The dragon's blessing for FESTEJOS. The green wave for HORA PICO. The first fiesta (about 105): it pays by itself; go the first time in each place for its figurita.",
+   "new": "The fiesta calendar. The mediodía clock and express walks.",
+   "automated": "Orders arrive by themselves. Fiestas pay without you."
+  },
+  {
+   "from": 120,
+   "to": 160,
+   "era": "Nordelta",
+   "verb": "FIRMAR",
+   "where": "Puerto Madero (125–132), Tigre (140–146), Nordelta (150–155)",
+   "does": "Bridge crossings for CONTRATOS. Island walks for LANCHAS. Lake laps for INVERSORES. Complete the Serie A card.",
+   "new": "La oficina (128): especialidades, Oportunidades. Abonos. Semilla.",
+   "automated": "Express orders and abonos pay on the clock. No barrio needs a visit."
+  },
+  {
+   "from": 160,
+   "to": 185,
+   "era": "Robots",
+   "verb": "ROBOTIZAR",
+   "where": "Argentina (165–175)",
+   "does": "Every walker becomes a robot. Inter-city walks for GIRAS. Fill twelve circuits: Argentina has 292 doors.",
+   "new": "Robot models (Galpón), Fábrica. Links between places.",
+   "automated": "All of Buenos Aires runs on policy."
+  },
+  {
+   "from": 185,
+   "to": 220,
+   "era": "Robots",
+   "verb": "ROBOTIZAR",
+   "where": "Uruguay (185–195), Chile (205–212)",
+   "does": "Mates at the door for TRATO HUMANO. Adoptions for ADOPCIONES. The first Sucursales.",
+   "new": "The Sucursal rung (from 200). A second dog per home.",
+   "automated": "You travel only to new countries."
+  },
+  {
+   "from": 220,
+   "to": 255,
+   "era": "Globos",
+   "verb": "CONECTAR",
+   "where": "Paraguay (225–232), Bolivia (240–247)",
+   "does": "Tereré stops for ENERGÍA. Cable cars for ALTURA. Put megawatts where bars are lowest.",
+   "new": "The sky layer over covered places. Sala de control (228).",
+   "automated": "Megawatts spread by rule. Anything cheaper than the reserve line buys itself."
+  },
+  {
+   "from": 255,
+   "to": 275,
+   "era": "Drones",
+   "verb": "DESPACHAR",
+   "where": "Brasil (260–270)",
+   "does": "Towers and beaches for HUBS. Ten circuits to fill.",
+   "new": "Drone dispatch from hubs. Helipad stops.",
+   "automated": "Sucursales by policy."
+  },
+  {
+   "from": 275,
+   "to": 300,
+   "era": "Drones",
+   "verb": "DESPACHAR",
+   "where": "Nowhere required; Brasil again for ORUGAS (285) if you like",
+   "does": "The long stretch with one country: Sucursales in six countries, megawatts, the era's big order, Brasil's second infrastructure.",
+   "new": "Tracked robots on the beaches (ORUGAS).",
+   "automated": "The desk carries the era. A ruta de autor in Brasil is the reason to walk."
+  },
+  {
+   "from": 300,
+   "to": 330,
+   "era": "Franquicia",
+   "verb": "FRANQUICIAR",
+   "where": "Perú (305–312), Ecuador (320–330)",
+   "does": "Glides for LINAJE. Mirador climbs for EL DOBLE. Franchise every Completo place: the list gets shorter.",
+   "new": "El Manual (302). Regalías at every mediodía. Two more robot models.",
+   "automated": "Franchised places manage themselves and leave your list."
+  },
+  {
+   "from": 330,
+   "to": 355,
+   "era": "Franquicia",
+   "verb": "FRANQUICIAR",
+   "where": "Colombia (340–347)",
+   "does": "Ciclovía runs for URBANISMO. Put El Doble on your best route. Buy the Pabellón and the Incubadora.",
+   "new": "El Doble. Sucursales for the barrios. Pabellón (349) and Incubadora (352).",
+   "automated": "El Doble walks your route."
+  },
+  {
+   "from": 355,
+   "to": 380,
+   "era": "Clones",
+   "verb": "CLONAR",
+   "where": "Villa del Parque (the Lab opens), Venezuela (360–368)",
+   "does": "One visit home to open the Lab. Ávila rides for PARARRAYOS. Register breeds and buy their lines.",
+   "new": "The Lab: Clonación levels, five lines. El Doble level 2.",
+   "automated": "El Doble can do a pioneer goal for you (6 minutes)."
+  },
+  {
+   "from": 380,
+   "to": 410,
+   "era": "Clones",
+   "verb": "CLONAR",
+   "where": "Las Guayanas (380–390)",
+   "does": "Ferry crossings for PUERTO ESPACIAL. \"Un clon por casa\", country by country. Buy the Rampa and the Tanque.",
+   "new": "The top rung of the branch ladder. Rampa (398) and Tanque (404).",
+   "automated": "Storm cargas collect themselves."
+  },
+  {
+   "from": 410,
+   "to": 450,
+   "era": "Espacio",
+   "verb": "LANZAR",
+   "where": "Kourou (first launch), the Moon (410–416), Copérnico, Kepler, Tycho (423–446)",
+   "does": "Crater hops for PASEO LUNAR. Found and inaugurate three crater bases. Rocket levels and parts.",
+   "new": "Control de misión (413): launch windows, Cuenta regresiva a Marte.",
+   "automated": "Launches on a schedule. Moon robots hired from the desk."
+  },
+  {
+   "from": 450,
+   "to": 480,
+   "era": "Espacio (Marte)",
+   "verb": "MUDARSE",
+   "where": "Marte (the Cúpula at 450), Shackleton (455–460)",
+   "does": "Storm shelters for COLONIA. Buy the 15 domes and choose their breeds. Finish the countdown. El último paseo (about 478).",
+   "new": "Domes. The last walk. Jubilarse.",
+   "automated": "Everything else: the empire runs while you walk the last walk."
+  }
+ ],
+ "places": [
+  {
+   "n": 0,
+   "id": "villa",
+   "name": "Villa del Parque",
+   "doors": 46,
+   "circuits": 6,
+   "opens": 0,
+   "inaug": null,
+   "era": "paseador",
+   "capability": "BOCA A BOCA",
+   "kind": "base",
+   "v1Effect": "—",
+   "changes": "Word of mouth: each walk opens the next door. The rule every other place reuses.",
+   "requiredBy": "Everything. The Lab opens here in Clones.",
+   "presence": "The hand-played opening (0–35): walk, add leashes, record the first three loops.",
+   "payMulToday": 1.25,
+   "inaugMulToday": null,
+   "share": null,
+   "consumers": [],
+   "goal": null,
+   "circuitProbe": {
+    "blocks": 8,
+    "validLoops": 8,
+    "lines": 0,
+    "doorsOnLoop": 46,
+    "doorsOnLoopOrLine": 46,
+    "circuitsToday": 6,
+    "doorsOnBestSingleShapes": 37,
+    "doorsOnChains": 46,
+    "doors": 46
+   },
+   "foldCum": 1,
+   "payMulStart": 1.25
+  },
+  {
+   "n": 1,
+   "id": "caballito",
+   "name": "Caballito",
+   "doors": 38,
+   "circuits": 6,
+   "opens": 35,
+   "inaug": 40,
+   "era": "empleados",
+   "capability": "LA LÍNEA",
+   "kind": "key",
+   "lift": 1.2,
+   "v1Effect": "×1.2",
+   "changes": "Every hire comes with a standard circuit (a fixed line with stops, like the tram), so hiring works from anywhere.",
+   "requiredBy": "Palermo gate. El celu (41).",
+   "presence": "Ride the tram between paradas with dogs on the leash.",
+   "payMulToday": 1.6,
+   "inaugMulToday": 1.15,
+   "share": 0.4,
+   "consumers": [
+    {
+     "node": "dev:celu",
+     "lands": "M1"
+    },
+    {
+     "node": "stage:palermo",
+     "lands": "M2"
+    }
+   ],
+   "goal": 80,
+   "circuitProbe": {
+    "blocks": 6,
+    "validLoops": 6,
+    "lines": 0,
+    "doorsOnLoop": 38,
+    "doorsOnLoopOrLine": 38,
+    "circuitsToday": 6,
+    "doorsOnBestSingleShapes": 38,
+    "doorsOnChains": 38,
+    "doors": 38
+   },
+   "foldCum": 0.958,
+   "payMulStart": 1.53
+  },
+  {
+   "n": 2,
+   "id": "palermo",
+   "name": "Palermo",
+   "doors": 37,
+   "circuits": 6,
+   "opens": 45,
+   "inaug": 55,
+   "era": "palermo",
+   "capability": "CANILES",
+   "kind": "circuit",
+   "weight": 0.3,
+   "v1Effect": "+0.3 demand",
+   "changes": "A canil in every plaza 9 tiles wide or more (73 today), in every place: dogs routed through it pay double.",
+   "requiredBy": "La Guía (58). Guardería (105).",
+   "presence": "Run packs through the park canil.",
+   "payMulToday": 2.5,
+   "inaugMulToday": 1.3,
+   "share": 0.45,
+   "opensNote": "opens with its gate",
+   "consumers": [
+    {
+     "node": "up:guarderia",
+     "lands": "M2"
+    },
+    {
+     "node": "dev:guia",
+     "lands": "M4"
+    }
+   ],
+   "goal": 80,
+   "circuitProbe": {
+    "blocks": 8,
+    "validLoops": 8,
+    "lines": 0,
+    "doorsOnLoop": 37,
+    "doorsOnLoopOrLine": 37,
+    "circuitsToday": 6,
+    "doorsOnBestSingleShapes": 31,
+    "doorsOnChains": 37,
+    "doors": 37
+   },
+   "foldCum": 0.958,
+   "payMulStart": 2.4
+  },
+  {
+   "n": 3,
+   "id": "laboca",
+   "name": "La Boca",
+   "doors": 38,
+   "circuits": 6,
+   "opens": 62,
+   "inaug": 70,
+   "era": "palermo",
+   "capability": "LA POSTAL",
+   "kind": "key",
+   "lift": 1.25,
+   "v1Effect": "×1.25",
+   "changes": "Landmarks (198 today) draw visitors: a pack that passes one is tipped (up to 6 walks a minute per landmark).",
+   "requiredBy": "Agencia gate. Globos gate.",
+   "presence": "Walk Caminito end to end without a dog stalling at the tango.",
+   "payMulToday": 3,
+   "inaugMulToday": 1.15,
+   "share": 0.4,
+   "consumers": [
+    {
+     "node": "stage:agencia",
+     "lands": "M2"
+    },
+    {
+     "node": "stage:globos",
+     "lands": "M2"
+    }
+   ],
+   "goal": 80,
+   "circuitProbe": {
+    "blocks": 5,
+    "validLoops": 5,
+    "lines": 0,
+    "doorsOnLoop": 38,
+    "doorsOnLoopOrLine": 38,
+    "circuitsToday": 5,
+    "doorsOnBestSingleShapes": 38,
+    "doorsOnChains": 38,
+    "doors": 38
+   },
+   "foldCum": 0.882,
+   "payMulStart": 2.64
+  },
+  {
+   "n": 4,
+   "id": "recoleta",
+   "name": "Recoleta",
+   "doors": 26,
+   "circuits": 6,
+   "opens": 80,
+   "inaug": 88,
+   "era": "agencia",
+   "capability": "CLIENTELA PREMIUM",
+   "kind": "circuit",
+   "weight": 0.4,
+   "v1Effect": "+0.4 demand",
+   "changes": "The first especialidad, usable in any place: Boutique (skip the casas; PH and edificio doors pay ×1.5).",
+   "requiredBy": "Nordelta gate. Contratos.",
+   "presence": "Portico, Evita, portico with the pack (the cemetery cats make the dogs pull).",
+   "payMulToday": 4,
+   "inaugMulToday": 1.2,
+   "share": 0.4,
+   "consumers": [
+    {
+     "node": "stage:nordelta",
+     "lands": "M2"
+    }
+   ],
+   "goal": 80,
+   "circuitProbe": {
+    "blocks": 6,
+    "validLoops": 6,
+    "lines": 0,
+    "doorsOnLoop": 26,
+    "doorsOnLoopOrLine": 26,
+    "circuitsToday": 6,
+    "doorsOnBestSingleShapes": 26,
+    "doorsOnChains": 26,
+    "doors": 26
+   },
+   "foldCum": 0.809,
+   "payMulStart": 3.24
+  },
+  {
+   "n": 5,
+   "id": "belgrano",
+   "name": "Belgrano",
+   "doors": 39,
+   "circuits": 6,
+   "opens": 95,
+   "inaug": 103,
+   "era": "agencia",
+   "capability": "FESTEJOS",
+   "kind": "rate",
+   "lift": 1.15,
+   "v1Effect": "×1.15",
+   "changes": "Starts the fiesta calendar: every 12 min one inaugurated place celebrates for 3 min and pays the whole company.",
+   "requiredBy": "Globos gate (balloons debut at fiestas).",
+   "presence": "Get packs blessed by the dragon on Arribeños.",
+   "payMulToday": 5,
+   "inaugMulToday": 1.2,
+   "share": 0.4,
+   "consumers": [
+    {
+     "node": "stage:globos",
+     "lands": "M2"
+    }
+   ],
+   "goal": 80,
+   "circuitProbe": {
+    "blocks": 7,
+    "validLoops": 5,
+    "lines": 0,
+    "doorsOnLoop": 28,
+    "doorsOnLoopOrLine": 28,
+    "circuitsToday": 5,
+    "doorsOnBestSingleShapes": 28,
+    "doorsOnChains": 28,
+    "doors": 39
+   },
+   "foldCum": 0.844,
+   "payMulStart": 4.22
+  },
+  {
+   "n": 6,
+   "id": "microcentro",
+   "name": "Microcentro",
+   "doors": 17,
+   "circuits": 6,
+   "opens": 110,
+   "inaug": 116,
+   "era": "agencia",
+   "capability": "HORA PICO",
+   "kind": "key",
+   "lift": 1.3,
+   "v1Effect": "×1.3",
+   "changes": "The company clock: every 180 s a 36 s mediodía; each block with shops or an edificio orders an express walk worth 5.",
+   "requiredBy": "Nordelta gate. Contratos. Regalías.",
+   "presence": "Cross the 9 de Julio on the green wave without stopping.",
+   "payMulToday": 7,
+   "inaugMulToday": 1.25,
+   "share": 0.4,
+   "consumers": [
+    {
+     "node": "stage:nordelta",
+     "lands": "M2"
+    }
+   ],
+   "goal": 80,
+   "circuitProbe": {
+    "blocks": 7,
+    "validLoops": 6,
+    "lines": 0,
+    "doorsOnLoop": 17,
+    "doorsOnLoopOrLine": 17,
+    "circuitsToday": 6,
+    "doorsOnBestSingleShapes": 17,
+    "doorsOnChains": 17,
+    "doors": 17
+   },
+   "foldCum": 0.812,
+   "payMulStart": 5.68
+  },
+  {
+   "n": 7,
+   "id": "puertomadero",
+   "name": "Puerto Madero",
+   "doors": 27,
+   "circuits": 6,
+   "opens": 125,
+   "inaug": 132,
+   "era": "nordelta",
+   "capability": "CONTRATOS",
+   "kind": "circuit",
+   "weight": 0.4,
+   "v1Effect": "+0.4 demand",
+   "changes": "Towers of 5 floors or more (128 today) sign abonos, paid at each mediodía if their block's express order was taken.",
+   "requiredBy": "Serie A card (Robots).",
+   "presence": "Cross the Puente de la Mujer with dogs before it swings open.",
+   "payMulToday": 9,
+   "inaugMulToday": 1.25,
+   "share": 0.4,
+   "consumers": [
+    {
+     "node": "stage:robots",
+     "lands": "M2"
+    },
+    {
+     "node": "part:robots:serieA",
+     "lands": "M4"
+    }
+   ],
+   "goal": 80,
+   "circuitProbe": {
+    "blocks": 6,
+    "validLoops": 6,
+    "lines": 0,
+    "doorsOnLoop": 27,
+    "doorsOnLoopOrLine": 27,
+    "circuitsToday": 6,
+    "doorsOnBestSingleShapes": 27,
+    "doorsOnChains": 27,
+    "doors": 27
+   },
+   "foldCum": 0.821,
+   "payMulStart": 7.39
+  },
+  {
+   "n": 8,
+   "id": "tigre",
+   "name": "Tigre",
+   "doors": 33,
+   "circuits": 6,
+   "opens": 140,
+   "inaug": 146,
+   "era": "nordelta",
+   "capability": "LANCHAS",
+   "kind": "key",
+   "lift": 1.2,
+   "v1Effect": "×1.2",
+   "changes": "Robots use piers: \"cadena\" circuits chain small blocks and islands. Opens the river places.",
+   "requiredBy": "Uruguay, Paraguay, Guayanas.",
+   "presence": "Island walks by lancha.",
+   "payMulToday": 12,
+   "inaugMulToday": 1.3,
+   "share": 0.4,
+   "consumers": [
+    {
+     "node": "city:uruguay",
+     "lands": "M2"
+    }
+   ],
+   "goal": 80,
+   "circuitProbe": {
+    "blocks": 23,
+    "validLoops": 23,
+    "lines": 0,
+    "doorsOnLoop": 33,
+    "doorsOnLoopOrLine": 33,
+    "circuitsToday": 6,
+    "doorsOnBestSingleShapes": 16,
+    "doorsOnChains": 33,
+    "doors": 33
+   },
+   "foldCum": 0.89,
+   "payMulStart": 10.7
+  },
+  {
+   "n": 9,
+   "id": "nordelta",
+   "name": "Nordelta",
+   "doors": 14,
+   "circuits": 6,
+   "opens": 150,
+   "inaug": 155,
+   "era": "nordelta",
+   "capability": "INVERSORES",
+   "kind": "key",
+   "lift": 1,
+   "v1Effect": "no number",
+   "changes": "Investor rounds: Semilla (a lump of 3 min of income, once) and the Serie A card that opens Robots.",
+   "requiredBy": "Robots gate (Serie A).",
+   "presence": "Lap the lake with a pack (petting a carpincho counts as a checkpoint).",
+   "payMulToday": 20,
+   "inaugMulToday": 1.5,
+   "share": 0.4,
+   "consumers": [
+    {
+     "node": "stage:robots",
+     "lands": "M2"
+    },
+    {
+     "node": "part:robots:serieA",
+     "lands": "M4"
+    }
+   ],
+   "goal": 80,
+   "circuitProbe": {
+    "blocks": 15,
+    "validLoops": 12,
+    "lines": 2,
+    "doorsOnLoop": 12,
+    "doorsOnLoopOrLine": 14,
+    "circuitsToday": 6,
+    "doorsOnBestSingleShapes": 9,
+    "doorsOnChains": 14,
+    "doors": 14
+   },
+   "foldCum": 1.33,
+   "payMulStart": 26.7
+  },
+  {
+   "n": 10,
+   "id": "argentina",
+   "name": "Argentina",
+   "doors": 292,
+   "circuits": 12,
+   "opens": 165,
+   "inaug": 175,
+   "era": "robots",
+   "capability": "GIRAS",
+   "kind": "circuit",
+   "weight": 0.3,
+   "v1Effect": "+0.3 demand",
+   "changes": "Links between two places: every 120 s a link pays 20 s of the smaller place's income (×1.5 if their landscapes differ).",
+   "requiredBy": "Globos gate. Andes links (Chile, Bolivia).",
+   "presence": "Take dogs from one city of the country to another.",
+   "payMulToday": 30,
+   "inaugMulToday": 1.5,
+   "share": 0.5,
+   "consumers": [
+    {
+     "node": "stage:globos",
+     "lands": "M2"
+    }
+   ],
+   "goal": 80,
+   "circuitProbe": {
+    "blocks": 44,
+    "validLoops": 43,
+    "lines": 1,
+    "doorsOnLoop": 286,
+    "doorsOnLoopOrLine": 292,
+    "circuitsToday": 12,
+    "doorsOnBestSingleShapes": 122,
+    "doorsOnChains": 292,
+    "doors": 292
+   },
+   "foldCum": 1.75,
+   "payMulStart": 52.6
+  },
+  {
+   "n": 11,
+   "id": "uruguay",
+   "name": "Uruguay",
+   "doors": 79,
+   "circuits": 6,
+   "opens": 185,
+   "inaug": 195,
+   "era": "robots",
+   "capability": "TRATO HUMANO",
+   "kind": "ticket",
+   "lift": 1.5,
+   "v1Effect": "×1.5",
+   "changes": "Robots share a mate at the door: premium doors, postales and contracts pay more.",
+   "requiredBy": "Franquicia gate (with Hubs).",
+   "presence": "Share a mate at each door before the dog comes out.",
+   "payMulToday": 40,
+   "inaugMulToday": 2,
+   "share": 0.4,
+   "consumers": [
+    {
+     "node": "stage:franquicia",
+     "lands": "M2"
+    }
+   ],
+   "goal": 80,
+   "circuitProbe": {
+    "blocks": 13,
+    "validLoops": 13,
+    "lines": 0,
+    "doorsOnLoop": 79,
+    "doorsOnLoopOrLine": 79,
+    "circuitsToday": 6,
+    "doorsOnBestSingleShapes": 50,
+    "doorsOnChains": 79,
+    "doors": 79
+   },
+   "foldCum": 2.34,
+   "payMulStart": 93.4
+  },
+  {
+   "n": 12,
+   "id": "chile",
+   "name": "Chile",
+   "doors": 89,
+   "circuits": 6,
+   "opens": 205,
+   "inaug": 212,
+   "era": "robots",
+   "capability": "ADOPCIONES",
+   "kind": "circuit",
+   "weight": 0.3,
+   "v1Effect": "+0.3 demand",
+   "changes": "Refugio: homes adopt a second dog (the \"perros por hogar\" ladder, five levels).",
+   "requiredBy": "The Lab's Mestizo line (Clones).",
+   "presence": "Let quiltros follow you and get them adopted at a door.",
+   "payMulToday": 60,
+   "inaugMulToday": 2,
+   "share": 0.4,
+   "consumers": [
+    {
+     "node": "up:clonMestizo",
+     "lands": "M2"
+    }
+   ],
+   "goal": 80,
+   "circuitProbe": {
+    "blocks": 13,
+    "validLoops": 10,
+    "lines": 3,
+    "doorsOnLoop": 63,
+    "doorsOnLoopOrLine": 89,
+    "circuitsToday": 6,
+    "doorsOnBestSingleShapes": 47,
+    "doorsOnChains": 89,
+    "doors": 89
+   },
+   "foldCum": 4.15,
+   "payMulStart": 249
+  },
+  {
+   "n": 13,
+   "id": "paraguay",
+   "name": "Paraguay",
+   "doors": 69,
+   "circuits": 6,
+   "opens": 225,
+   "inaug": 232,
+   "era": "globos",
+   "capability": "ENERGÍA",
+   "kind": "rate",
+   "lift": 1.5,
+   "v1Effect": "×1.5",
+   "changes": "Megawatts: a second robot on a circuit per MW (cap 1 MW per 20 doors). Supply: 1 per inaugurated place, 2 per Turbina level.",
+   "requiredBy": "Drones gate. Brasil.",
+   "presence": "Stop for a tereré with the pack.",
+   "payMulToday": 80,
+   "inaugMulToday": 1.5,
+   "share": 0.4,
+   "consumers": [
+    {
+     "node": "stage:drones",
+     "lands": "M2"
+    }
+   ],
+   "goal": 80,
+   "circuitProbe": {
+    "blocks": 9,
+    "validLoops": 9,
+    "lines": 0,
+    "doorsOnLoop": 69,
+    "doorsOnLoopOrLine": 69,
+    "circuitsToday": 6,
+    "doorsOnBestSingleShapes": 50,
+    "doorsOnChains": 69,
+    "doors": 69
+   },
+   "foldCum": 4.15,
+   "payMulStart": 332
+  },
+  {
+   "n": 14,
+   "id": "bolivia",
+   "name": "Bolivia",
+   "doors": 132,
+   "circuits": 6,
+   "opens": 240,
+   "inaug": 247,
+   "era": "globos",
+   "capability": "ALTURA",
+   "kind": "key",
+   "lift": 1.2,
+   "v1Effect": "×1.2",
+   "changes": "Robots ride cable cars: \"ida y vuelta\" lines along the vereda reach doors no loop reaches (71 of the 126 on today's map; in the circuit generator from M3). Pressurised batteries.",
+   "requiredBy": "Drones gate. Globos de altura. The Moon.",
+   "presence": "Ride the teleférico between stations with dogs.",
+   "payMulToday": 90,
+   "inaugMulToday": 1.5,
+   "share": 0.4,
+   "consumers": [
+    {
+     "node": "stage:drones",
+     "lands": "M2"
+    }
+   ],
+   "goal": 80,
+   "circuitProbe": {
+    "blocks": 19,
+    "validLoops": 16,
+    "lines": 0,
+    "doorsOnLoop": 116,
+    "doorsOnLoopOrLine": 116,
+    "circuitsToday": 6,
+    "doorsOnBestSingleShapes": 50,
+    "doorsOnChains": 116,
+    "doors": 132
+   },
+   "foldCum": 5.19,
+   "payMulStart": 467
+  },
+  {
+   "n": 15,
+   "id": "brasil",
+   "name": "Brasil",
+   "doors": 248,
+   "circuits": 10,
+   "opens": 260,
+   "inaug": 270,
+   "era": "drones",
+   "capability": "HUBS (+ ORUGAS, 285)",
+   "kind": "key",
+   "lift": 1.4,
+   "v1Effect": "×1.4",
+   "changes": "Helipad stops collect a whole block and its facing sides; tracked robots work the beaches.",
+   "requiredBy": "Franquicia gate. Despacho de drones.",
+   "presence": "Fill the pack at a tower door; walk dogs on the sand.",
+   "payMulToday": 140,
+   "inaugMulToday": 3,
+   "share": 0.5,
+   "consumers": [
+    {
+     "node": "stage:franquicia",
+     "lands": "M2"
+    }
+   ],
+   "goal": 80,
+   "circuitProbe": {
+    "blocks": 41,
+    "validLoops": 41,
+    "lines": 0,
+    "doorsOnLoop": 248,
+    "doorsOnLoopOrLine": 248,
+    "circuitsToday": 10,
+    "doorsOnBestSingleShapes": 91,
+    "doorsOnChains": 248,
+    "doors": 248
+   },
+   "foldCum": 11.1,
+   "payMulStart": 1560
+  },
+  {
+   "n": 16,
+   "id": "peru",
+   "name": "Perú",
+   "doors": 103,
+   "circuits": 6,
+   "opens": 305,
+   "inaug": 312,
+   "era": "franquicia",
+   "capability": "LINAJE",
+   "kind": "ticket",
+   "lift": 1.5,
+   "v1Effect": "×1.5",
+   "changes": "Breed registry: a breed with enough walks is registered, pays more and can be cloned.",
+   "requiredBy": "Pabellón (Clones gate). Every Lab line.",
+   "presence": "Glide down the Malecón to the beach; cross a Plaza de Armas.",
+   "payMulToday": 300,
+   "inaugMulToday": 2,
+   "share": 0.4,
+   "consumers": [
+    {
+     "node": "part:clones:pabellon",
+     "lands": "M2"
+    },
+    {
+     "node": "up:clonPalermo",
+     "lands": "M2"
+    },
+    {
+     "node": "up:clonGrandes",
+     "lands": "M2"
+    },
+    {
+     "node": "up:clonCriollos",
+     "lands": "M2"
+    },
+    {
+     "node": "up:clonBarrio",
+     "lands": "M2"
+    }
+   ],
+   "goal": 80,
+   "circuitProbe": {
+    "blocks": 16,
+    "validLoops": 13,
+    "lines": 0,
+    "doorsOnLoop": 84,
+    "doorsOnLoopOrLine": 84,
+    "circuitsToday": 6,
+    "doorsOnBestSingleShapes": 48,
+    "doorsOnChains": 84,
+    "doors": 103
+   },
+   "foldCum": 14.8,
+   "payMulStart": 4450
+  },
+  {
+   "n": 17,
+   "id": "ecuador",
+   "name": "Ecuador",
+   "doors": 92,
+   "circuits": 6,
+   "opens": 320,
+   "inaug": 330,
+   "era": "franquicia",
+   "capability": "EL DOBLE",
+   "kind": "key",
+   "lift": 1.2,
+   "v1Effect": "×1.2",
+   "changes": "A recorded copy of you works one place (+1.5% of company income per star of its route). From Clones it can do a pioneer goal for you, in 6 minutes.",
+   "requiredBy": "Incubadora (Clones gate).",
+   "presence": "Climb the escalinata to the mirador with a pack.",
+   "payMulToday": 350,
+   "inaugMulToday": 1.5,
+   "share": 0.4,
+   "consumers": [
+    {
+     "node": "part:clones:incubadora",
+     "lands": "M2"
+    }
+   ],
+   "goal": 80,
+   "circuitProbe": {
+    "blocks": 13,
+    "validLoops": 13,
+    "lines": 0,
+    "doorsOnLoop": 92,
+    "doorsOnLoopOrLine": 92,
+    "circuitsToday": 6,
+    "doorsOnBestSingleShapes": 51,
+    "doorsOnChains": 92,
+    "doors": 92
+   },
+   "foldCum": 18.5,
+   "payMulStart": 6490
+  },
+  {
+   "n": 18,
+   "id": "colombia",
+   "name": "Colombia",
+   "doors": 165,
+   "circuits": 7,
+   "opens": 340,
+   "inaug": 347,
+   "era": "franquicia",
+   "capability": "URBANISMO",
+   "kind": "rate",
+   "lift": 1.5,
+   "v1Effect": "×1.5",
+   "changes": "Opens the Sucursal rung to the barrios (blocks grow taller); the ciclovía speeds robots.",
+   "requiredBy": "Clones gate. Venezuela.",
+   "presence": "Run the pack down the ciclovía.",
+   "payMulToday": 450,
+   "inaugMulToday": 2,
+   "share": 0.4,
+   "consumers": [
+    {
+     "node": "stage:clones",
+     "lands": "M2"
+    }
+   ],
+   "goal": 80,
+   "circuitProbe": {
+    "blocks": 25,
+    "validLoops": 24,
+    "lines": 1,
+    "doorsOnLoop": 160,
+    "doorsOnLoopOrLine": 165,
+    "circuitsToday": 7,
+    "doorsOnBestSingleShapes": 63,
+    "doorsOnChains": 165,
+    "doors": 165
+   },
+   "foldCum": 24.7,
+   "payMulStart": 11100
+  },
+  {
+   "n": 19,
+   "id": "venezuela",
+   "name": "Venezuela",
+   "doors": 50,
+   "circuits": 6,
+   "opens": 360,
+   "inaug": 368,
+   "era": "clones",
+   "capability": "PARARRAYOS",
+   "kind": "circuit",
+   "weight": 0.4,
+   "v1Effect": "+0.4 demand",
+   "changes": "A storm clock (70/8/18 s): a rod per place turns each storm into cargas (megawatts or launch fuel).",
+   "requiredBy": "Tanque (Espacio gate). Shelter on Mars.",
+   "presence": "Ride the cable car up the Ávila with dogs.",
+   "payMulToday": 550,
+   "inaugMulToday": 1.5,
+   "share": 0.4,
+   "consumers": [
+    {
+     "node": "part:espacio:tanque",
+     "lands": "M2"
+    }
+   ],
+   "goal": 80,
+   "circuitProbe": {
+    "blocks": 8,
+    "validLoops": 8,
+    "lines": 0,
+    "doorsOnLoop": 50,
+    "doorsOnLoopOrLine": 50,
+    "circuitsToday": 6,
+    "doorsOnBestSingleShapes": 42,
+    "doorsOnChains": 50,
+    "doors": 50
+   },
+   "foldCum": 32.3,
+   "payMulStart": 17800
+  },
+  {
+   "n": 20,
+   "id": "guianas",
+   "name": "Las Guayanas",
+   "doors": 95,
+   "circuits": 6,
+   "opens": 380,
+   "inaug": 390,
+   "era": "clones",
+   "capability": "PUERTO ESPACIAL",
+   "kind": "key",
+   "lift": 1.2,
+   "v1Effect": "×1.2",
+   "changes": "The launch pad at Kourou: a launch is a rocket, cargas and a pack from every connected place.",
+   "requiredBy": "Rampa (Espacio gate). Every launch.",
+   "presence": "Cross the borders by ferry with a pack.",
+   "payMulToday": 700,
+   "inaugMulToday": 1.5,
+   "share": 0.4,
+   "consumers": [
+    {
+     "node": "part:espacio:rampa",
+     "lands": "M2"
+    }
+   ],
+   "goal": 80,
+   "circuitProbe": {
+    "blocks": 13,
+    "validLoops": 10,
+    "lines": 3,
+    "doorsOnLoop": 70,
+    "doorsOnLoopOrLine": 95,
+    "circuitsToday": 6,
+    "doorsOnBestSingleShapes": 52,
+    "doorsOnChains": 95,
+    "doors": 95
+   },
+   "foldCum": 40.4,
+   "payMulStart": 28300
+  },
+  {
+   "n": 21,
+   "id": "luna",
+   "name": "La Luna",
+   "doors": 15,
+   "circuits": 6,
+   "opens": 410,
+   "inaug": 416,
+   "era": "espacio",
+   "capability": "PASEO LUNAR",
+   "kind": "rate",
+   "lift": 2,
+   "v1Effect": "×2",
+   "changes": "Each launch lands a pack; four crater bases add two circuits each.",
+   "requiredBy": "Mars (the Cúpula needs the Moon inaugurated).",
+   "presence": "Hop craters with a pack.",
+   "payMulToday": 2000,
+   "inaugMulToday": 3,
+   "share": 0.45,
+   "opensNote": "opens with the Espacio gate",
+   "consumers": [
+    {
+     "node": "infra:marte",
+     "lands": "in the file today"
+    }
+   ],
+   "goal": 40,
+   "circuitProbe": {
+    "blocks": 19,
+    "validLoops": 9,
+    "lines": 3,
+    "doorsOnLoop": 9,
+    "doorsOnLoopOrLine": 16,
+    "circuitsToday": 6,
+    "doorsOnBestSingleShapes": 10,
+    "doorsOnChains": 16,
+    "doors": 25
+   },
+   "foldCum": 60.6,
+   "payMulStart": 121000
+  },
+  {
+   "n": 22,
+   "id": "marte",
+   "name": "Marte",
+   "doors": 15,
+   "circuits": 6,
+   "opens": 450,
+   "inaug": 450,
+   "era": "espacio",
+   "capability": "COLONIA",
+   "kind": "finale",
+   "v1Effect": "15 domes",
+   "changes": "Mars is settled dome by dome: 15 purchases, each puts one door on the robots' lines with a breed you choose.",
+   "requiredBy": "Viaje a Marte (needs the 15 domes).",
+   "presence": "Shelter the pack at a dome door through the dust storms.",
+   "payMulToday": 5000,
+   "inaugMulToday": 3,
+   "share": 0.45,
+   "opensNote": "opens with the first rocket; its infrastructure (Cúpula) is planned at 450",
+   "consumers": [
+    {
+     "node": "up:marte",
+     "lands": "M2"
+    },
+    {
+     "node": "up:domo",
+     "lands": "M6"
+    }
+   ],
+   "goal": 40,
+   "circuitProbe": {
+    "blocks": 15,
+    "validLoops": 15,
+    "lines": 0,
+    "doorsOnLoop": 15,
+    "doorsOnLoopOrLine": 15,
+    "circuitsToday": 6,
+    "doorsOnBestSingleShapes": 6,
+    "doorsOnChains": 15,
+    "doors": 15
+   },
+   "foldCum": 355,
+   "payMulStart": 1770000
+  }
+ ],
+ "fold": {
+  "totalInaugMulToday": 37118,
+  "totalCapabilityLift": 65.9,
+  "demandWeightAtEnd": 3.1,
+  "craterBases": [
+   {
+    "name": "Copérnico",
+    "payMulToday": 2100,
+    "foldCum": 60.6,
+    "payMulStart": 127000,
+    "goal": 12
+   },
+   {
+    "name": "Kepler",
+    "payMulToday": 2250,
+    "foldCum": 60.6,
+    "payMulStart": 136000,
+    "goal": 12
+   },
+   {
+    "name": "Tycho",
+    "payMulToday": 2400,
+    "foldCum": 60.6,
+    "payMulStart": 145000,
+    "goal": 12
+   },
+   {
+    "name": "Shackleton",
+    "payMulToday": 2600,
+    "foldCum": 60.6,
+    "payMulStart": 158000,
+    "goal": 12
+   }
+  ],
+  "note": "payMulStart = payMulToday x (product of inaugMul so far) / (product of company lifts so far x (1 + sum of circuit weights so far)); Mars also takes x1.25^3 for the three crater bases inaugurated before it. Starting values for the M3 fit."
+ },
+ "goals": {
+  "unit": "dog-points: a dog you deliver by hand in the place is 1 point, 3 if the rule of the place marked it on that walk (a tag of any kind but tip; the ciclovía in Colombia, a crater hop on the Moon and a storm sat out at a dome door on Mars set a mark of their own); in Chile each adoption is 3 points",
+  "default": 80,
+  "luna": 40,
+  "marte": 40,
+  "crater": 12,
+  "botDogsPerMinute": {
+   "source": "01-audit, pioneer walks per place in the 20:02 run",
+   "earthMin": 23,
+   "earthMax": 75,
+   "luna": 13.7,
+   "marte": null
+  },
+  "note": "Starting values. Tune per place so the default bot needs 1.5 to 4 minutes (summary.goalMinutes), none over 6."
+ },
+ "inbox": {
+  "companyIncome": "ground + sky per minute over the last 60 s; hands and the engine itself are not part of it",
+  "pedidoSeconds": [
+   20,
+   40
+  ],
+  "oportunidadSeconds": 18,
+  "oportunidadFirstHere": 2,
+  "fiestaEvery": 720,
+  "fiestaLength": 180,
+  "fiestaNotice": 120,
+  "fiestaSeconds": 105,
+  "fiestaFirstHere": 45,
+  "todoCompleto": 1.25,
+  "fiestaHost": "the inaugurated place that has waited longest since it last hosted; a place that never hosted goes first, oldest first",
+  "firstTimesPerRun": {
+   "fiestas": 23,
+   "oportunidadTypes": 4,
+   "maxPresenceSeconds": 1107
+  },
+  "note": "In-person extras are paid once: the first fiesta attended in each place, the first answer in person to each type of oportunidad. Everything that repeats pays in full from the desk."
+ },
+ "circuits": {
+  "generator": "M3: one shape per block (its loop if checkRoute accepts it, else an ida-y-vuelta line along its south vereda once ALTURA is earned); shapes ordered by nearest neighbour from the top-left one; cut into N groups of about equal door count; a circuit walks its shapes in full, joined by findPath connectors, and returns along the same connectors",
+  "n": "min(clamp(round(doors / 25), 6, 12), shapes); 4 before the Coordinador; +2 per inaugurated crater base on the Moon, never more than its shapes",
+  "probe": {
+   "map": "2026-12-16 02:55",
+   "doors": 1769,
+   "onLoop": 1643,
+   "onLoopOrLine": 1714,
+   "onBestSingleShapes": 949,
+   "onChains": 1714,
+   "onBestSingleLoops": 934,
+   "onChainsOfLoopsOnly": 1643,
+   "chainsBuilt": 147,
+   "chainsAccepted": 147,
+   "placesUnder90WithSingleShapes": 18,
+   "under90": [
+    "belgrano",
+    "bolivia",
+    "peru",
+    "luna"
+   ]
+  }
+ },
+ "gates": [
+  {
+   "era": "cuadra",
+   "minute": 10,
+   "verb": "RECOMENDAR",
+   "binding": [],
+   "uses": [],
+   "says": "money only",
+   "bindingPlace": null,
+   "run0041": {
+    "gate": 11.4,
+    "place": null,
+    "slack": null
+   }
+  },
+  {
+   "era": "empleados",
+   "minute": 25,
+   "verb": "DELEGAR",
+   "binding": [],
+   "uses": [],
+   "says": "money only",
+   "bindingPlace": null,
+   "run0041": {
+    "gate": 27.4,
+    "place": null,
+    "slack": null
+   }
+  },
+  {
+   "era": "palermo",
+   "minute": 45,
+   "verb": "EXPANDIR",
+   "binding": [
+    "infra:caballito"
+   ],
+   "uses": [],
+   "says": "LA LÍNEA (Caballito)",
+   "bindingPlace": "infra:caballito",
+   "run0041": {
+    "gate": 45.1,
+    "place": 46.9,
+    "slack": -1.8
+   }
+  },
+  {
+   "era": "agencia",
+   "minute": 75,
+   "verb": "ADMINISTRAR",
+   "binding": [
+    "infra:laboca"
+   ],
+   "uses": [],
+   "says": "LA POSTAL (La Boca)",
+   "bindingPlace": "infra:laboca",
+   "run0041": {
+    "gate": 71.5,
+    "place": 73.2,
+    "slack": -1.7
+   }
+  },
+  {
+   "era": "nordelta",
+   "minute": 120,
+   "verb": "FIRMAR",
+   "binding": [
+    "infra:microcentro"
+   ],
+   "uses": [
+    "infra:recoleta"
+   ],
+   "says": "HORA PICO (Microcentro) and CLIENTELA PREMIUM (Recoleta)",
+   "bindingPlace": "infra:microcentro",
+   "run0041": {
+    "gate": 122.7,
+    "place": 125.9,
+    "slack": -3.2
+   }
+  },
+  {
+   "era": "robots",
+   "minute": 160,
+   "verb": "ROBOTIZAR",
+   "binding": [
+    "infra:nordelta"
+   ],
+   "uses": [
+    "infra:puertomadero"
+   ],
+   "says": "INVERSORES (Nordelta) and CONTRATOS (Puerto Madero): the Serie A card, five places Cubiertos",
+   "card": "part:robots:serieA",
+   "bindingPlace": "infra:nordelta",
+   "run0041": {
+    "gate": 157,
+    "place": 150.6,
+    "slack": 6.4
+   }
+  },
+  {
+   "era": "globos",
+   "minute": 220,
+   "verb": "CONECTAR",
+   "binding": [
+    "infra:argentina"
+   ],
+   "uses": [
+    "infra:belgrano",
+    "infra:laboca"
+   ],
+   "says": "GIRAS (Argentina), FESTEJOS (Belgrano), LA POSTAL (La Boca)",
+   "bindingPlace": "infra:argentina",
+   "run0041": {
+    "gate": 207.6,
+    "place": 173.2,
+    "slack": 34.4
+   }
+  },
+  {
+   "era": "drones",
+   "minute": 255,
+   "verb": "DESPACHAR",
+   "binding": [
+    "infra:bolivia"
+   ],
+   "uses": [
+    "infra:paraguay"
+   ],
+   "says": "ALTURA (Bolivia) and ENERGÍA (Paraguay)",
+   "bindingPlace": "infra:bolivia",
+   "run0041": {
+    "gate": 248,
+    "place": 250,
+    "slack": -2
+   }
+  },
+  {
+   "era": "franquicia",
+   "minute": 300,
+   "verb": "FRANQUICIAR",
+   "binding": [
+    "infra:brasil"
+   ],
+   "uses": [
+    "infra:uruguay"
+   ],
+   "says": "HUBS (Brasil) and TRATO HUMANO (Uruguay)",
+   "bindingPlace": "infra:brasil",
+   "run0041": {
+    "gate": 302.7,
+    "place": 270.9,
+    "slack": 31.8
+   }
+  },
+  {
+   "era": "clones",
+   "minute": 355,
+   "verb": "CLONAR",
+   "binding": [
+    "part:clones:pabellon",
+    "part:clones:incubadora",
+    "infra:colombia"
+   ],
+   "uses": [],
+   "says": "Pabellón (LINAJE, Perú), Incubadora (EL DOBLE, Ecuador), URBANISMO (Colombia)",
+   "parts": [
+    {
+     "id": "part:clones:pabellon",
+     "minute": 349,
+     "wait": 2,
+     "requires": [
+      "infra:peru"
+     ]
+    },
+    {
+     "id": "part:clones:incubadora",
+     "minute": 352,
+     "wait": 2,
+     "requires": [
+      "infra:ecuador"
+     ]
+    }
+   ],
+   "gateWait": 2,
+   "bindingPlace": "infra:colombia",
+   "run0041": {
+    "gate": 344.2,
+    "place": 329.9,
+    "slack": 14.3
+   }
+  },
+  {
+   "era": "espacio",
+   "minute": 410,
+   "verb": "LANZAR",
+   "binding": [
+    "part:espacio:rampa",
+    "part:espacio:tanque"
+   ],
+   "uses": [],
+   "says": "Rampa (PUERTO ESPACIAL, Guayanas) and Tanque (PARARRAYOS, Venezuela)",
+   "parts": [
+    {
+     "id": "part:espacio:rampa",
+     "minute": 398,
+     "wait": 2,
+     "requires": [
+      "infra:guianas"
+     ]
+    },
+    {
+     "id": "part:espacio:tanque",
+     "minute": 404,
+     "wait": 2,
+     "requires": [
+      "infra:venezuela"
+     ]
+    }
+   ],
+   "gateWait": 2,
+   "bindingPlace": "infra:guianas",
+   "run0041": {
+    "gate": 393.7,
+    "place": 379.1,
+    "slack": 14.6
+   }
+  },
+  {
+   "era": "marte",
+   "minute": 475,
+   "verb": "MUDARSE",
+   "binding": [
+    "infra:marte",
+    "up:domo x15"
+   ],
+   "uses": [],
+   "says": "COLONIA: the Cúpula and its 15 domes",
+   "bindingPlace": "infra:marte",
+   "node": "up:marte",
+   "run0041": {
+    "gate": 470.3,
+    "place": 451.2,
+    "slack": 19.1
+   }
+  }
+ ],
+ "devices": [
+  {
+   "id": "celu",
+   "node": "dev:celu",
+   "name": "El celu",
+   "minute": 41,
+   "wait": 1.2,
+   "era": "empleados",
+   "needs": "LA LÍNEA (Caballito inaugurated)",
+   "verb": "Hire with a standard circuit in any inaugurated place. \"Ir\" from anywhere. GuauSap. The bar of every place.",
+   "paidFrom": "Palermo gate 3 → 2",
+   "priceTodayCurve": 40000,
+   "priceProposedCurve": 40000
+  },
+  {
+   "id": "guia",
+   "node": "dev:guia",
+   "name": "La Guía",
+   "minute": 58,
+   "wait": 1,
+   "era": "palermo",
+   "needs": "El celu; CANILES (Palermo inaugurated)",
+   "verb": "The map as the tree: named links and what every lock needs. The plano of circuits. Ruta de autor and its 60 s trial.",
+   "paidFrom": "infra:palermo 4 → 3",
+   "priceTodayCurve": 300000,
+   "priceProposedCurve": 300000
+  },
+  {
+   "id": "compu",
+   "node": "dev:compu",
+   "name": "La compu",
+   "minute": 78,
+   "wait": 2.5,
+   "era": "agencia",
+   "needs": "La Guía; Agencia",
+   "verb": "The planilla (every place on one sheet). \"Contratar todo lo que alcance\". Pedidos. El ahorro, a reserve nothing automatic spends.",
+   "paidFrom": "Agencia gate 5 → 3",
+   "priceTodayCurve": 8000000,
+   "priceProposedCurve": 8000000
+  },
+  {
+   "id": "coordinador",
+   "node": "up:coordinador",
+   "name": "Coordinador (exists)",
+   "minute": 85,
+   "wait": 3.5,
+   "era": "agencia",
+   "needs": "A first hire",
+   "verb": "A hiring policy per place (\"hasta cubierto\", \"hasta completo\"). Every circuit of a place, in place of \"+2 slots\".",
+   "paidFrom": "its own node, as today",
+   "priceTodayCurve": 15000000,
+   "priceProposedCurve": 20000000
+  },
+  {
+   "id": "oficina",
+   "node": "dev:oficina",
+   "name": "La oficina",
+   "minute": 128,
+   "wait": 2,
+   "era": "nordelta",
+   "needs": "La compu; Nordelta",
+   "verb": "Especialidades for any place (Boutique first). Oportunidades with two answers. The fiesta calendar, three hosts ahead.",
+   "paidFrom": "Nordelta gate 4 → 2.5; guardería 4 → 2.5",
+   "priceTodayCurve": 100000000,
+   "priceProposedCurve": 200000000
+  },
+  {
+   "id": "sala",
+   "node": "dev:sala",
+   "name": "Sala de control",
+   "minute": 228,
+   "wait": 3,
+   "era": "globos",
+   "needs": "La oficina; Globos",
+   "verb": "El tablero (\"lo que más rinde ahora\"). Forecasts: fiestas, mediodía. Débito automático. Pedidos accepted by rule. The sky layer. With batch B: storm forecasts, megawatts spread by rule.",
+   "paidFrom": "Globos gate 4 → 2.5; infra:paraguay 5 → 3.5",
+   "priceTodayCurve": 150000000000000,
+   "priceProposedCurve": 150000000000000
+  },
+  {
+   "id": "manual",
+   "node": "dev:manual",
+   "name": "El Manual",
+   "minute": 302,
+   "wait": 3,
+   "era": "franquicia",
+   "needs": "Sala de control; Franquicia",
+   "verb": "FRANQUICIAR: a Completo place runs itself. A template applied to every new place.",
+   "paidFrom": "Franquicia gate 4 → 2.5; infra:peru 5 → 3.5",
+   "priceTodayCurve": 1000000000000000000,
+   "priceProposedCurve": 1000000000000000000
+  },
+  {
+   "id": "mision",
+   "node": "dev:mision",
+   "name": "Control de misión",
+   "minute": 413,
+   "wait": 3,
+   "era": "espacio",
+   "needs": "El Manual; Espacio",
+   "verb": "The Cuenta regresiva a Marte: each item takes 5% off the trip, up to 30%. The Moon and Mars from the desk. With batch B: launch windows.",
+   "paidFrom": "combustible 1.5 → 1; escotilla 2 → 1.5; propulsores 2 → 1; the trip 5 → 3",
+   "priceTodayCurve": 100000000000000000000,
+   "priceProposedCurve": 2.5e+21
+  }
+ ],
+ "prestige": {
+  "today": {
+   "formula": "floor(6 * (earned / 5e11) ^ (1/3))",
+   "mulPerBone": 0.1,
+   "fullRunBones": 266269,
+   "note": "the 00:41 run earned 4.37e25"
+  },
+  "proposed": {
+   "formula": "floor(log10(earned / 2e10)) + 6 if Mars + floor(firstTimeStars / 10)",
+   "mulPerBone": 0.1
+  },
+  "bonesByEarned": [
+   {
+    "earned": 1000000000000,
+    "bones": 1
+   },
+   {
+    "earned": 1000000000000000,
+    "bones": 4
+   },
+   {
+    "earned": 1000000000000000000,
+    "bones": 7
+   },
+   {
+    "earned": 100000000000000000000,
+    "bones": 9
+   },
+   {
+    "earned": 1e+22,
+    "bones": 11
+   },
+   {
+    "earned": 4.37e+25,
+    "bones": 21,
+    "mars": true
+   }
+  ],
+  "measuredCompression02": [
+   {
+    "bones": 0,
+    "mul": 1,
+    "marsMinute": 479
+   },
+   {
+    "bones": 20,
+    "mul": 3,
+    "marsMinute": 219
+   },
+   {
+    "bones": 100,
+    "mul": 11,
+    "marsMinute": 94
+   },
+   {
+    "bones": 300,
+    "mul": 31,
+    "marsMinute": 53
+   },
+   {
+    "bones": 1000,
+    "mul": 101,
+    "marsMinute": 30
+   },
+   {
+    "bones": 126851,
+    "mul": 12686,
+    "marsMinute": 3.8
+   }
+  ],
+  "expectedRuns": [
+   {
+    "run": 1,
+    "mul": 1,
+    "minutes": 480
+   },
+   {
+    "run": 2,
+    "mul": 3.4,
+    "minutes": 205
+   },
+   {
+    "run": 3,
+    "mul": 5.9,
+    "minutes": 140
+   },
+   {
+    "run": 4,
+    "mul": 8.5,
+    "minutes": 110
+   },
+   {
+    "run": 5,
+    "mul": 11,
+    "minutes": 94
+   },
+   {
+    "run": 10,
+    "mul": 23,
+    "minutes": 62
+   }
+  ],
+  "note": "expectedRuns interpolate 02-genre's measured points (x3 -> 219 min, x11 -> 94 min, x31 -> 53 min) at 21-27 bones a run; re-measure with pace --bones."
+ },
+ "milestones": [
+  {
+   "id": "M0",
+   "name": "Unblock and baseline",
+   "size": "S",
+   "economy": "today",
+   "after": [],
+   "refit": null,
+   "playable": "A person can open the map and buy Caballito; the staff panel never hides its button.",
+   "accept": "Gates within 1.5 min of the 00:41 baseline; pace prints income by source, trips, on-site minutes, hires by place."
+  },
+  {
+   "id": "M1",
+   "name": "La Línea and El celu",
+   "size": "M",
+   "economy": "today",
+   "after": [
+    "M0"
+   ],
+   "refit": null,
+   "playable": "Hire from anywhere on a standard circuit; no recording after the three tutorial loops.",
+   "accept": "Gates within 2 min; hand-recorded circuits at most 4 a run; profile \"human\" reaches Mars at most 8 min after the default bot."
+  },
+  {
+   "id": "M2",
+   "name": "The tree",
+   "size": "M",
+   "economy": "today",
+   "after": [
+    "M1"
+   ],
+   "refit": null,
+   "playable": "Every lock says what it needs and where; pioneer goals earn capabilities; Clones and Espacio gates in three parts.",
+   "accept": "Palermo and Agencia at most +2.5, Nordelta +4, Drones +3 min; Mars within 5 (the bot pioneers Mars and buys the parts); profile \"squat\" stops at the Drones gate; goals take 1.5-4 min (max 6) in all 22 places and the 4 crater bases; walls before the Clones and Espacio gates at most 6 min."
+  },
+  {
+   "id": "M3",
+   "name": "The economy flip",
+   "size": "L",
+   "economy": "demand and coverage",
+   "after": [
+    "M2"
+   ],
+   "refit": "the fit: minutes 35-300 on the Agencia and Nordelta rows; places after 300 raise-only on the file's rows",
+   "playable": "One bar per place; places fill; the newest place is where the money is.",
+   "accept": "Gates to Franquicia within 3 min of plan once the air ask is in (until then none later than plan + 3); later gates no later than the M2 run + 3; no wall over 5 min between 10 and 300; hands within 8 points of target per window; newest place 35-55% of ground income (to 70% for Paraguay to Colombia); profile \"farm\" never ahead of the default; no NaN in pace.json."
+  },
+  {
+   "id": "M4",
+   "name": "La compu and GuauSap",
+   "size": "M",
+   "economy": "demand and coverage",
+   "after": [
+    "M3"
+   ],
+   "buildBeside": "M3",
+   "refit": "one --fit pass",
+   "playable": "Planilla, policies, orders, opportunities, stars.",
+   "accept": "Profiles \"afar\" and \"engaged\" within 3 min of the default at Mars; presence pays \"afar\" 0 s of company income and \"engaged\" at most 1,107 s over the run (summary.presenceSeconds: 23 first fiestas x 45 s, 4 first answers x 18 s); at most 40 slips an hour and 3 on screen."
+  },
+  {
+   "id": "M5",
+   "name": "Capability rules, in two batches",
+   "size": "M each",
+   "economy": "demand and coverage",
+   "after": [
+    "M4"
+   ],
+   "refit": "one --fit pass after batch a",
+   "playable": "Each capability stops being a number and becomes its rule.",
+   "accept": "Each rule's measured average within 25% of its flat number; gates within 3 min."
+  },
+  {
+   "id": "M6",
+   "name": "Late-game verbs",
+   "size": "M-L",
+   "economy": "demand and coverage",
+   "after": [
+    "M4",
+    "M5a"
+   ],
+   "refit": "the four curve rows after 300, then one --fit pass from the 160 snapshot, Argentina to Mars",
+   "playable": "Franchise, Lab, launches, 15 domes, El último paseo.",
+   "accept": "Rows after 300 set and fitted; the run ends (the bot opens the Lab, launches from the Guayanas, buys the 15 domes); no wall over 5 min after 300 (today 11 walls, 83.7 min); at least 40 purchases of 0.1 min of income or more in each of hours 6-8 (today 18/32/48 by that count); income within x0.5-x2 of plan in the last 30 min (today x14); nothing never bought."
+  },
+  {
+   "id": "M7",
+   "name": "Jubilarse",
+   "size": "M",
+   "economy": "demand and coverage",
+   "after": [
+    "M6"
+   ],
+   "refit": null,
+   "playable": "A second run of about 3.5 h with the device and the known places.",
+   "accept": "pace --bones 21: Mars in 180-230 min; --bones 42: 130-170; retiring at 300 and replaying is slower than finishing."
+  }
+ ],
+ "baseline0041": {
+  "stages": [
+   {
+    "era": "paseador",
+    "planned": 0,
+    "actual": 0
+   },
+   {
+    "era": "cuadra",
+    "planned": 10,
+    "actual": 11.4
+   },
+   {
+    "era": "empleados",
+    "planned": 25,
+    "actual": 27.4
+   },
+   {
+    "era": "palermo",
+    "planned": 45,
+    "actual": 45.1
+   },
+   {
+    "era": "agencia",
+    "planned": 75,
+    "actual": 71.5
+   },
+   {
+    "era": "nordelta",
+    "planned": 120,
+    "actual": 122.7
+   },
+   {
+    "era": "robots",
+    "planned": 160,
+    "actual": 157
+   },
+   {
+    "era": "globos",
+    "planned": 220,
+    "actual": 207.6
+   },
+   {
+    "era": "drones",
+    "planned": 255,
+    "actual": 248
+   },
+   {
+    "era": "franquicia",
+    "planned": 300,
+    "actual": 302.7
+   },
+   {
+    "era": "clones",
+    "planned": 355,
+    "actual": 344.2
+   },
+   {
+    "era": "espacio",
+    "planned": 410,
+    "actual": 393.7
+   }
+  ],
+  "marsMinute": 470.3,
+  "purchases": 492,
+  "walls": [
+   {
+    "from": 182.4,
+    "to": 187.7,
+    "minutes": 5.3,
+    "then": "infra:uruguay"
+   },
+   {
+    "from": 290.5,
+    "to": 299.2,
+    "minutes": 8.7,
+    "then": "unit:drone"
+   },
+   {
+    "from": 321.3,
+    "to": 329.9,
+    "minutes": 8.6,
+    "then": "infra:colombia"
+   },
+   {
+    "from": 330,
+    "to": 344.2,
+    "minutes": 14.2,
+    "then": "stage:clones"
+   },
+   {
+    "from": 349.6,
+    "to": 355.4,
+    "minutes": 5.8,
+    "then": "up:clonacion"
+   },
+   {
+    "from": 355.7,
+    "to": 361.9,
+    "minutes": 6.2,
+    "then": "infra:venezuela"
+   },
+   {
+    "from": 374,
+    "to": 379.1,
+    "minutes": 5.1,
+    "then": "infra:guianas"
+   },
+   {
+    "from": 382.9,
+    "to": 393.7,
+    "minutes": 10.8,
+    "then": "stage:espacio"
+   },
+   {
+    "from": 393.7,
+    "to": 401.8,
+    "minutes": 8.1,
+    "then": "infra:luna"
+   },
+   {
+    "from": 405.1,
+    "to": 410.3,
+    "minutes": 5.2,
+    "then": "up:clonacion"
+   },
+   {
+    "from": 415.4,
+    "to": 420.9,
+    "minutes": 5.5,
+    "then": "up:cohete"
+   },
+   {
+    "from": 445.7,
+    "to": 451.2,
+    "minutes": 5.5,
+    "then": "infra:marte"
+   }
+  ],
+  "neverBought": [
+   "up:firuEcuador",
+   "up:firuGuianas"
+  ],
+  "purchasesPerHour": [
+   86,
+   47,
+   68,
+   69,
+   119,
+   23,
+   32,
+   48
+  ],
+  "purchasesPerHourByKind": {
+   "up": [
+    71,
+    33,
+    41,
+    9,
+    5,
+    2,
+    16,
+    18
+   ],
+   "stage": [
+    3,
+    1,
+    2,
+    1,
+    1,
+    2,
+    1,
+    0
+   ],
+   "hire": [
+    8,
+    7,
+    15,
+    11,
+    9,
+    5,
+    7,
+    22
+   ],
+   "city": [
+    2,
+    3,
+    5,
+    3,
+    1,
+    4,
+    2,
+    3
+   ],
+   "infra": [
+    2,
+    3,
+    5,
+    3,
+    2,
+    3,
+    3,
+    5
+   ],
+   "unit": [
+    0,
+    0,
+    0,
+    42,
+    101,
+    7,
+    3,
+    0
+   ]
+  }
+ }
+}

@@ -1,0 +1,151 @@
+# Start a fresh game  ·  ~0 min
+[home] The opening
+mum> Medical school applications close today. Your dad’s already ordered a brass plate for your practice.
+me> Mum, I didn’t apply. I’m going to walk dogs.
+dad> …What am I supposed to do with this plate?
+me> Turn it over. Put the name of the business on the back.
+@sign
+mum> Well. Our neighbour’s on shift at the hospital till eight. I promised someone would take her dog out.
+
+# Complete the first paid walk  ·  1st walk
+[first] The phone at the kiosk
+!beto> Is this “{sign}”? Beto from the kiosk. I’ve been in the walking business for years. I saw you come back on the same side of the street.
+me> Did I mess up? The dog wanted to stop at the same tree again.
+beto> You did fine. Things happen while you’re away. You might miss some news.
+beto> Spend your first earnings on trainers. Keep the old pair. They already know the way.
+
+# Enter La cuadra  ·  ~11.4 min
+[block] The brass plate
+dad> I hung “{sign}” on the gate. A lady asked if you take health insurance.
+me> What did you tell her?
+dad> That you take patients in sniffing order. I left you some flyers for the block.
+
+# Enter Empleados  ·  ~27.7 min
+[staff] A closed loop
+beto> When you hire someone, teach them a loop that passes the doors and ends where it started.
+me> Should I write down the street names?
+beto> I’d tell them to turn just past the roasted coffee, a little before the jasmine.
+work> How many doors should I pass?
+beto> Start with a few. Count how many are still waiting. You can always extend the loop.
+personal> What if it rains?
+beto> Then it moves half a block. Yes, write down the street names.
+
+# Earn La Línea in Caballito  ·  ~44.1 min
+[caballito] The line
+beto> Caballito has the hang of it. New hires will take a free circuit on their own.
+beto> Think you can do better? Test your route in the Guide for one minute. Your old route comes back if it loses.
+
+# Enter Palermo  ·  ~45.7 min
+[palermo] The postcard
+mum> A postcard arrived from Palermo, addressed to “{sign}”. The picture has two moons over the planetarium.
+me> What’s on the back?
+mum> “Take the first walk yourself. Once you know the neighbourhood, open up shop.” Beto’s got peculiar handwriting.
+
+# Enter Agencia  ·  ~70.1 min
+[agency] Outpatients
+dad> One door with an appointment, another still waiting. I get the spreadsheet now.
+dad> Before you hire everyone, save for the next stage. Your mum made me put that on the fridge.
+
+# Enter Alta gama  ·  ~118.9 min
+[towers] Five neighbourhoods
+beto> For Serie A you’ll need five places open, each with at least half its circuits staffed. Here comes your dad.
+work> Where do I sign?
+beto> On the computer, once you have all five. Give me a shout and I’ll bring you a pen.
+personal> How do you know it’s him?
+beto> Three short steps, one long one. Coins in his right pocket. Who else could it be?
+
+# Enter Robots  ·  ~156.9 min
+[robots] Employee number one
+mum> I saw a robot with one of your leads. What will you do now?
+me> Go where they still need someone to show them the way. The grey ones are waiting for a route.
+mum> Your dad goes out to say good morning to them. One answered.
+
+# Enter Globos  ·  ~219.0 min
+[air] Orders in the sky
+beto> I set up your control room in Pause → Calls. With the Office, you can have orders accepted automatically in places with coverage.
+beto> Check demand in Empire before buying another balloon. Walks on the ground create orders up above.
+me> I bet you can see the whole neighbourhood from up there.
+beto> The rooftops, sure. The important stuff happens in the first sixteen inches.
+
+# Enter Drones  ·  ~254.6 min
+[drones] The recording
+dad> The drone filmed Beto’s kiosk. I tried to show him the footage but he wanted the sound on.
+me> What can you hear?
+!dad> Nothing. Two clicks, then the camera turns. He says Brazil’s infrastructure will bring in more orders.
+
+# Enter Franquicia  ·  ~279.4 min
+[franchise] Long distance
+beto> You’ll need Peru’s Pavilion, Ecuador’s Incubator and the opening in Colombia. Then we can go home.
+work> Which one comes first?
+beto> Whichever you can afford. The Pavilion needs Peru up and running, the Incubator needs Ecuador.
+personal> We? Who have you got with you?
+beto> Beto.
+!line> Click, click.
+beto> Sorry. I’ve got two lines going.
+
+# Enter Clones  ·  ~327.6 min
+[clones] Come home
+mum> Beto set up a lab in your old room in Villa del Parque. He put tape on the floor to mark where all the furniture used to be.
+me> So he can put everything back?
+mum> He said if someone comes home after a long time, it helps to find things where they left them. Come open it.
+
+# Be in Villa del Parque from Clones onward  ·  ~327.8 min
+[lab] A copy of the voice
+beto> You can clone breeds now. You’ll need the Ramp and the Tank to follow the signal. Could you repeat that last bit?
+me> “I’m coming”?
+beto> Yes. Say it again, but the way you say it when the key’s already in your hand.
+work> Where do I build the Ramp?
+beto> In the Guianas once you open the spaceport. The Tank comes from Venezuela.
+personal> What’s the difference?
+beto> Someone said it the first way nine years ago. I’m still waiting.
+
+# Enter Espacio  ·  ~374.4 min
+[space] Kourou
+dad> I traced the signal to the launch site at Kourou in the Guianas. Come buy your first rocket here.
+me> What are you doing in the Guianas, Dad?
+dad> Someone has to hold the ladder.
+
+# Buy the first rocket in the Guianas  ·  ~375.1 min
+[launch] Carry-on luggage
+!line> Three. Two. One. Click, click. The seat beside you buckles itself in.
+beto> Moon first. You need magnetic boots to build the storm dome on Mars. I saved you the window seat.
+me> Where will you sit?
+beto> I’ll be on the other side of the door. Knock twice, like always.
+
+# Buy Moon infrastructure  ·  ~379.1 min
+[moon] The underside
+mum> They’re showing Earth from the Moon on TV. I can’t even make out the countries. Beto pointed out our front gate.
+mum> He says each base you open makes the move cheaper. And open the door slowly when you arrive. Someone’s waiting just behind it.
+
+# Reach Mars for the first time  ·  ~378.4 min
+[red] The other end of the lead
+line> Mars. Two knocks at the door. A red dog steps on a button. On the monitor, Beto picks up the phone.
+beto> Are you here?
+!line> The dog lifts a paw. Beto freezes halfway through a smile. Click, click.
+miga> There. I’m Miga. I was born here on Mars. Beto is my human. Nine years ago he told me “I’m coming” and went looking for Earth.
+me> It was you. At the kiosk. All this time?
+miga> He lent me his hands so I could find the way back. I picked you because you let that dog read the same tree twice.
+
+# Buy Mars infrastructure and acknowledge the reveal  ·  ~408.0 min
+[domes] Fifteen doorbells
+miga> Fifteen doors. One of them opens into Beto’s kiosk. We’ll ring every doorbell on the planet.
+miga> Build one dome per door. Pick a breed in Calls or keep the one living there. Your robots can visit each finished dome.
+
+# Buy the colony and acknowledge the reveal  ·  ~455.3 min
+[colony] The last walk
+miga> Every house has a light on. One last walk? This one’s on me.
+me> How many dogs?
+miga> One of every breed you met. When they’re all here, walk up to a door. Beto will recognise the sound of their feet.
+
+# Finish the last walk at a Martian door  ·  Optional
+[homecoming] One more key
+line> A bell rings in Villa del Parque. Miga drops the remote. Beto opens the kiosk door and takes a step, all on his own, onto red soil.
+beto> Miga. Park?
+mum> I was going to ask when you were coming home. I just realised what you do all day.
+dad> I drilled holes in the “{sign}” plate. To hang all the neighbours’ keys on it.
+mum> Leave me a copy of yours. I’ll cover your first walk tomorrow.
+
+# Start a new generation after retiring  ·  Next run
+[again] Morning shift
+mum> Morning. I’ve walked the neighbour’s dog. You start with the phone this time.
+mum> The places you know remember you. Open your first infrastructure and I’ll give you the computer back.

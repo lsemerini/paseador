@@ -77,6 +77,8 @@ const BASE: Record<string, Glyph> = {
   '?': [1, '##.', '..#', '.#.', '...', '.#.'],
   '¿': [1, '.#.', '...', '.#.', '#..', '.##'],
   ':': [3, '#', '.', '#'],
+  '●': [2, '.##.', '####', '####', '.##.'],
+  '→': [2, '..#.', '####', '..#.'],
   ';': [3, '.#', '..', '.#', '#.'],
   '-': [3, '##'],
   '+': [2, '.#.', '###', '.#.'],
@@ -117,12 +119,16 @@ export const GLYPHS: Record<string, Glyph> = {
   ú: accented('u', 'acute'),
   ü: accented('u', 'dier'),
   ñ: accented('n', 'tilde'),
+  ã: accented('a', 'tilde'),
+  ç: [2, '.##', '#..', '#..', '.##', '..#', '.#.'],
   Á: accented('A', 'acute'),
   É: accented('E', 'acute'),
   Í: accented('I', 'acute'),
   Ó: accented('O', 'acute'),
   Ú: accented('U', 'acute'),
   Ñ: accented('N', 'tilde'),
+  Ã: accented('A', 'tilde'),
+  Ç: [1, '.##', '#..', '#..', '#..', '.##', '..#', '.#.'],
 };
 
 export const FONT_CELL_H = 8;

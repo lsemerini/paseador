@@ -1,6 +1,9 @@
 import type Phaser from 'phaser';
 import { PALETTE, type PaletteName } from './palette';
 import { drawMatrix, matrixSize, type Legend, type Matrix } from './pixelMatrix';
+import { HD, halveFrames } from './hdArt';
+import { scale2x } from './scale2x';
+import { noteSmoothTexture } from './hdLeftovers';
 
 export interface SheetOptions {
   /** Draw a 1px outline around opaque pixels (great for readability at tiny sizes). */
@@ -72,6 +75,14 @@ export function registerSheet(
     return { frameWidth: f.width, frameHeight: f.height, frames: t.frameTotal - 1 };
   }
   const { canvas, info } = framesToCanvas(frames, legend, opts);
+  if (HD) {
+    // HD (art/hdArt.ts): a 16px sprite with no 32px art yet is Scale2x'd onto the HD pixel grid (same world size).
+    noteSmoothTexture(key, 'sheet'); // dev audit (art/hdLeftovers.ts)
+    const tex = scene.textures.addCanvas(key, scale2x(canvas))!;
+    for (let i = 0; i < info.frames; i++) tex.add(i, 0, i * info.frameWidth * 2, 0, info.frameWidth * 2, info.frameHeight * 2);
+    halveFrames(tex);
+    return info;
+  }
   const tex = scene.textures.addCanvas(key, canvas)!;
   for (let i = 0; i < info.frames; i++) tex.add(i, 0, i * info.frameWidth, 0, info.frameWidth, info.frameHeight);
   return info;

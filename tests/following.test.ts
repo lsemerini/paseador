@@ -3,7 +3,7 @@ import { TUNING } from '../src/config/tuning';
 import type { Vec } from '../src/sim/vec';
 import { SimWorld } from '../src/sim/world';
 import { TILE } from '../src/world/types';
-import { VILLA_DEL_PARQUE } from '../src/world/villaDelParque';
+import { WORLD as VILLA_DEL_PARQUE } from '../src/world/map';
 
 const DT = TUNING.sim.dt;
 
@@ -51,7 +51,7 @@ describe('dog following', () => {
 
   it('credits walking distance only when the walker actually travels', () => {
     const sim = new SimWorld(VILLA_DEL_PARQUE, 5);
-    sim.addDog('firulais');
+    sim.addDog('mestizo');
     for (let i = 0; i < 60 * 5; i++) sim.step(DT, { target: null, dir: null });
     expect(sim.dogs[0]!.walked).toBe(0);
 
@@ -65,7 +65,7 @@ describe('dog following', () => {
 
   it('rescues a dog that ends up on the wrong side of a building', () => {
     const sim = new SimWorld(VILLA_DEL_PARQUE, 9);
-    const dog = sim.addDog('rocco', t(12, 3.8)); // north side of block A; walker is south
+    const dog = sim.addDog('bulldog', t(12, 3.8)); // north side of block A; walker is south
     for (let i = 0; i < 60 * 4; i++) sim.step(DT, { target: null, dir: null });
     const d = Math.hypot(dog.pos.x - sim.walker.pos.x, dog.pos.y - sim.walker.pos.y);
     expect(d).toBeLessThanOrEqual(dog.leash + 6);

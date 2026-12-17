@@ -29,7 +29,18 @@ export function createWalker(x: number, y: number): WalkerState {
   return { pos: { x, y }, vel: { x: 0, y: 0 }, facing: 'down', faceLeft: false, stillTime: 0, stepDist: 0, odometer: 0 };
 }
 
-export function stepWalker(w: WalkerState, input: MoveInput, grid: CollisionGrid, dt: number, speedMul = 1): void {
+/**
+ * `tug` is the leash tension from the pack (px/s). It bends and slows the
+ * walker's path; while standing still the walker only half-gives in.
+ */
+export function stepWalker(
+  w: WalkerState,
+  input: MoveInput,
+  grid: CollisionGrid,
+  dt: number,
+  speedMul = 1,
+  tug: Vec = { x: 0, y: 0 },
+): void {
   const T = TUNING.walker;
   const speed = T.speed * speedMul;
   let dx = 0;
@@ -47,6 +58,15 @@ export function stepWalker(w: WalkerState, input: MoveInput, grid: CollisionGrid
       dx = (tx / d) * s;
       dy = (ty / d) * s;
     }
+  }
+
+  const steering = dx !== 0 || dy !== 0;
+  const give = steering ? 1 : 0.5;
+  dx += tug.x * give;
+  dy += tug.y * give;
+  if (!steering && Math.hypot(dx, dy) < 6) {
+    dx = 0;
+    dy = 0;
   }
 
   // Accelerate toward the desired velocity (snappy, but not instant).
@@ -76,7 +96,7 @@ export function stepWalker(w: WalkerState, input: MoveInput, grid: CollisionGrid
   }
   w.odometer += w.stepDist;
 
-  if (w.stepDist > 0.05) {
+  if (w.stepDist > 0.05 && steering) {
     w.stillTime = 0;
     if (Math.abs(mx) > Math.abs(my) * 0.8) {
       w.facing = 'side';
@@ -84,7 +104,7 @@ export function stepWalker(w: WalkerState, input: MoveInput, grid: CollisionGrid
     } else {
       w.facing = my > 0 ? 'down' : 'up';
     }
-  } else {
+  } else if (!steering) {
     w.stillTime += dt;
   }
 }
