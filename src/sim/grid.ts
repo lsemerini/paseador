@@ -1,3 +1,4 @@
+import { SOLID_GROUND } from '../world/areaGen';
 import type { Vec } from './vec';
 
 /**
@@ -21,10 +22,24 @@ export class CollisionGrid {
     this.heightPx = rows * tile;
   }
 
-  static fromGround(ground: readonly string[], tile: number, solidChars = 'B'): CollisionGrid {
+  static fromGround(ground: readonly string[], tile: number, solidChars = SOLID_GROUND): CollisionGrid {
     const rows = ground.length;
     const cols = ground[0]!.length;
-    return new CollisionGrid(cols, rows, tile, (x, y) => solidChars.includes(ground[y]![x]!));
+    const grid = new CollisionGrid(cols, rows, tile, (x, y) => solidChars.includes(ground[y]![x]!));
+    grid.base = grid.solid.slice();
+    return grid;
+  }
+
+  /** The map's own solidity, before any area was fenced off. */
+  private base: Uint8Array | null = null;
+
+  /** Fence off a tile rectangle (closed), or give it back its own solidity (open). */
+  setClosed(rect: { x: number; y: number; w: number; h: number }, closed: boolean): void {
+    for (let y = Math.max(0, rect.y); y < Math.min(this.rows, rect.y + rect.h); y++)
+      for (let x = Math.max(0, rect.x); x < Math.min(this.cols, rect.x + rect.w); x++) {
+        const i = y * this.cols + x;
+        this.solid[i] = closed ? 1 : (this.base?.[i] ?? 0);
+      }
   }
 
   isSolidTile(cx: number, cy: number): boolean {

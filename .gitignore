@@ -2,3 +2,9 @@ node_modules
 dist
 *.log
 .DS_Store
+pace/
+/.delta/
+__pycache__/
+*.pyc
+.env
+.env.local

@@ -1,0 +1,151 @@
+# Start a fresh game  ·  ~0 min
+[home] La vacante
+mum> Hoy cierra la inscripción a Medicina. Tu papá ya mandó a hacer la plaquita para el consultorio.
+me> Ma, no me anoté. Voy a pasear perros.
+dad> …¿Y qué hago con la placa?
+me> Dala vuelta. Del otro lado poné el nombre del negocio.
+@sign
+mum> Bueno. La de enfrente está en la guardia hasta las ocho. Le prometí que alguien sacaba al perro.
+
+# Complete the first paid walk  ·  1st walk
+[first] El teléfono del kiosco
+!beto> ¿El de «{sign}»? Soy Beto, del kiosco. Hace años que trabajo en paseos. Te vi volver por la misma vereda.
+me> ¿Hice mal? El perro quería parar de nuevo en el mismo árbol.
+beto> Hiciste bien. Entre la ida y la vuelta pasan cosas. Se te puede escapar una noticia.
+beto> Con la primera plata, comprate zapatillas. Y no tires las viejas. Esas ya se saben el camino.
+
+# Enter La cuadra  ·  ~11.4 min
+[block] La chapa
+dad> Colgué «{sign}» en el portón. Una señora me preguntó si atendés por obra social.
+me> ¿Y vos qué le dijiste?
+dad> Que los turnos son por orden de olfato. Te dejé volantes para la cuadra.
+
+# Enter Empleados  ·  ~27.7 min
+[staff] Un circuito cerrado
+beto> Cuando contrates a alguien, enseñale una vuelta que pase por las puertas y termine donde empezó.
+me> ¿Le anoto las calles?
+beto> Yo le diría que doble después del café tostado, justo antes del jazmín.
+work> ¿Por cuántas puertas paso?
+beto> Empezá con pocas y mirá cuántas quedan esperando. Siempre estás a tiempo de alargar la vuelta.
+personal> ¿Y si llueve?
+beto> Ahí se corre media cuadra. Sí, mejor anotale las calles.
+
+# Earn La Línea in Caballito  ·  ~44.1 min
+[caballito] La Línea
+beto> En Caballito ya saben hacer la vuelta solos. Cuando contratás, el nuevo agarra un circuito libre.
+beto> Y si querés dibujar uno mejor, probalo con La Guía. Un minuto. Si sale mal vuelve el anterior.
+
+# Enter Palermo  ·  ~45.7 min
+[palermo] La estampita
+mum> Mandaron una postal de Palermo a casa, a nombre de «{sign}». En el dibujo hay dos lunas arriba del Planetario.
+me> ¿Qué dice atrás?
+mum> «La primera vuelta la das vos. Cuando conozcas el barrio, inaugurá el local». Qué letra rara tiene Beto.
+
+# Enter Agencia  ·  ~70.1 min
+[agency] Consultorio externo
+dad> Una puerta con turno, otra sin atender. Ahora entiendo la planilla.
+dad> Antes de contratar a todos, guardá plata para la próxima etapa. Tu vieja me hizo anotar eso en la heladera.
+
+# Enter Alta gama  ·  ~118.9 min
+[towers] Cinco barrios
+beto> Para la Serie A necesitás cinco lugares inaugurados, con gente en la mitad de los circuitos de cada uno. Ahí llega tu viejo.
+work> ¿Dónde firmo?
+beto> En La compu, cuando tengas los cinco. Avisame y te alcanzo una birome.
+personal> ¿Cómo sabés que es él?
+beto> Tres pasos cortos, uno largo. Las monedas en el bolsillo derecho. ¿Quién va a ser?
+
+# Enter Robots  ·  ~156.9 min
+[robots] El primer empleado
+mum> Vi un robot con una correa tuya. ¿Y vos qué vas a hacer ahora?
+me> Ir a los lugares donde todavía no saben pasear. Los grises están esperando que les dé una ruta.
+mum> Tu papá sale a la vereda y les dice buen día. Uno le contestó.
+
+# Enter Globos  ·  ~219.0 min
+[air] Pedidos en el cielo
+beto> Te dejé la sala de control en Pausa → Llamadas. Con La oficina podés dejar que te acepten los pedidos de los lugares cubiertos.
+beto> Antes de comprar otro globo, mirá el cupo en Imperio. Los pedidos de arriba se generan paseando en tierra.
+me> Desde allá arriba se debe ver todo el barrio.
+beto> Las terrazas, sí. Lo importante pasa en los primeros cuarenta centímetros.
+
+# Enter Drones  ·  ~254.6 min
+[drones] La grabación
+dad> El dron filmó el kiosco de Beto. Le quise mostrar el video y me pidió que se lo pasara con sonido.
+me> ¿Y qué se escucha?
+!dad> Nada. Dos clics, y ahí gira la cámara. Dice que con la infraestructura de Brasil van a entrar más pedidos.
+
+# Enter Franquicia  ·  ~279.4 min
+[franchise] Llamada de larga distancia
+beto> Te faltan el Pabellón de Perú, la Incubadora de Ecuador y la inauguración de Colombia. Después ya podemos volver.
+work> ¿Qué armo primero?
+beto> El que puedas pagar. El Pabellón necesita Perú inaugurado, la Incubadora necesita Ecuador.
+personal> ¿Podemos? ¿Con quién estás?
+beto> Con Beto.
+!line> Clic, clic.
+beto> Perdoná. Estoy atendiendo dos líneas.
+
+# Enter Clones  ·  ~327.6 min
+[clones] Volvé a casa
+mum> Beto te armó un laboratorio en tu pieza de Villa del Parque. Marcó con cinta en el piso dónde estaba cada mueble.
+me> ¿Para dejar todo como estaba?
+mum> Me dijo que si alguien vuelve después de mucho tiempo, le hace bien encontrar las cosas en su lugar. Vení a abrirlo.
+
+# Be in Villa del Parque from Clones onward  ·  ~327.8 min
+[lab] Una copia de la voz
+beto> Ya podés clonar razas. Para seguir la señal vas a necesitar la Rampa y el Tanque. ¿Podés repetir lo último que dijiste?
+me> ¿“Ya voy”?
+beto> Sí. Decilo de nuevo, pero como cuando ya tenés la llave en la mano.
+work> ¿Dónde armo la Rampa?
+beto> En las Guayanas, cuando inaugures el puerto espacial. El Tanque viene de Venezuela.
+personal> ¿Qué diferencia hay?
+beto> El primero me lo dijeron hace nueve años. Todavía estoy esperando.
+
+# Enter Espacio  ·  ~374.4 min
+[space] Kourou
+dad> Seguí la señal hasta la base de Kourou, en las Guayanas. Vení a comprar el primer cohete acá.
+me> ¿Qué hacés en las Guayanas, pa?
+dad> Alguien tiene que sostener la escalera.
+
+# Buy the first rocket in the Guianas  ·  ~375.1 min
+[launch] Equipaje de mano
+!line> Tres. Dos. Uno. Clic, clic. El asiento de al lado se abrocha solo.
+beto> Primero la Luna. Necesitás las botas magnéticas para levantar la cúpula de Marte. Te guardé el asiento de la ventanilla.
+me> ¿Y vos dónde vas?
+beto> Yo voy a estar del otro lado de la puerta. Vos tocá dos veces, como siempre.
+
+# Buy Moon infrastructure  ·  ~379.1 min
+[moon] El lado de abajo
+mum> Acá en la tele se ve la Tierra desde la Luna. No distingo ni los países. Beto me señaló nuestro portón.
+mum> Dice que cada base que inaugures te abarata la mudanza. Y que abras despacito cuando llegues. Alguien está esperando atrás de la puerta.
+
+# Reach Mars for the first time  ·  ~378.4 min
+[red] La otra punta de la correa
+line> Marte. Dos golpes en la puerta. Del otro lado, un perro colorado pisa un botón. En el monitor, Beto levanta el tubo.
+beto> ¿Llegaste?
+!line> El perro levanta la pata. Beto se queda quieto a mitad de una sonrisa. Clic, clic.
+miga> Ahora sí. Soy Miga. Nací acá, en Marte. Beto es mi humano. Hace nueve años me dijo «ya voy» y salió a buscar la Tierra.
+me> Eras vos. El del kiosco. ¿Todo este tiempo?
+miga> Él me prestó las manos para encontrar el camino de vuelta. Yo te elegí porque lo dejaste leer dos veces el mismo árbol.
+
+# Buy Mars infrastructure and acknowledge the reveal  ·  ~408.0 min
+[domes] Quince timbres
+miga> Hay quince puertas. Una de estas da al kiosco de Beto. Le vamos a tocar el timbre a todo el planeta.
+miga> Construí un domo por puerta. Elegí la raza en Llamadas o dejá la que vive ahí. Ahora sí pueden ir los robots.
+
+# Buy the colony and acknowledge the reveal  ·  ~455.3 min
+[colony] El último paseo
+miga> Ya hay luz en todas las casas. ¿Hacemos la última vuelta? Esta la invito yo.
+me> ¿Con cuántos perros?
+miga> Uno de cada raza que conociste. Cuando estén todos, acercate a una puerta. Beto va a reconocer el ruido de las patitas.
+
+# Finish the last walk at a Martian door  ·  Optional
+[homecoming] Una llave más
+line> Suena el timbre en Villa del Parque. Miga suelta el control. Beto abre la puerta del kiosco y da un paso, por su cuenta, sobre la tierra roja.
+beto> Miga. ¿Vamos a la plaza?
+mum> Te iba a preguntar cuándo volvías a casa. Pero recién entendí qué hacés todo el día.
+dad> Le hice agujeritos a la placa de «{sign}». Para colgar las llaves de todos los vecinos.
+mum> Dejame una copia de la tuya. Mañana te cubro la primera vuelta.
+
+# Start a new generation after retiring  ·  Next run
+[again] Turno mañana
+mum> Buen día. Ya saqué al de enfrente. Esta vez arrancás con el celu.
+mum> Los lugares que ya conocés se acuerdan de vos. Inaugurá el primero y te devuelvo la compu.

@@ -8,9 +8,14 @@
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
     "test": "vitest run",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "report:pack": "bun scripts/packReport.ts",
+    "sim:economy": "bun scripts/economySim.ts",
+    "pace": "bun scripts/pace.ts"
   },
   "dependencies": {
+    "@fontsource/barlow-condensed": "^5.3.1",
+    "@fontsource/nunito": "^5.3.1",
     "phaser": "3.90.0"
   },
   "devDependencies": {

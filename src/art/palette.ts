@@ -1,5 +1,5 @@
 /**
- * Shared 34-colour palette. Every sprite, tile and UI element picks from here,
+ * Shared 39-colour palette. Every sprite, tile and UI element picks from here,
  * which keeps the look coherent. Tweak a value and the whole game follows.
  */
 export const PALETTE = {
@@ -44,6 +44,13 @@ export const PALETTE = {
 
   skin: '#e0a882',
   skinDk: '#b07656',
+
+  // Art pass "sunny barrio": highlights the reference look needed.
+  lime: '#a9c95b', // sunlit leaves
+  lilacLt: '#c9b2ec', // jacaranda bloom highlight
+  pink: '#ec86a8', // geraniums, roses
+  teja: '#d4693c', // terracotta roof tile
+  olive: '#9c9a66', // plátano bark patches
 } as const;
 
 export type PaletteName = keyof typeof PALETTE;
